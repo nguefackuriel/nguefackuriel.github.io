@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uriel Nguefack Yefou</title>
+<meta name="claude:search" content="Portfolio bilingue français et anglais d'un chercheur en intelligence artificielle, vision par ordinateur et cybersécurité. On y parcourt ses recherches, projets, plus de soixante-dix compétitions de data science avec un graphique interactif des classements, ses ateliers et ses compétences. Fond vert profond animé d'un réseau de neurones, détections d'objets qui défilent, accents corail. Site vitrine de type CV en ligne pour GitHub Pages.">
+<meta name="description" content="Uriel Nguefack Yefou, doctorant en IA et cybersécurité à l'Université Concordia (Montréal). PhD student in AI and cybersecurity at Concordia University, Montreal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--em:#0b3b2e;--em2:#0f4a3a;--deep:#062a20;--mint:#c9f2dd;--co:#ff6b4a;--co2:#ff8a6e;
+--bg:light-dark(#f5faf7,#07140f);--card:light-dark(#ffffff,#0e211a);--ink:light-dark(#0c1f19,#e6f4ec);--mute:light-dark(#4a6158,#9bb7aa);--line:light-dark(#d7e6de,#1d3a2f);--soft:light-dark(#e7f5ee,#143128);--softink:light-dark(#0f4a3a,#bfe9d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.25}
+a{color:inherit}
+button{font:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 36px;font-size:17px}
+.dark{background:var(--em);color:#fff}.dark .lead{color:#cfe6db}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--co);z-index:20}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);height:62px;max-width:none}
+nav .brand{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+nav .brand i{width:34px;height:34px;border-radius:10px;background:var(--co);color:#1b0a05;display:grid;place-items:center;font-style:normal;font-size:14px}
+nav .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:10px 11px;border-radius:8px;font-size:15px;color:#d8efe4;position:relative}
+nav .links a::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;background:var(--co);transform:scaleX(0);transition:transform .25s}
+nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
+.lang{display:flex;border:1.5px solid #ffffff38;border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#d8efe4;min-width:44px;min-height:36px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--mint);color:var(--em)}
+@media(max-width:980px){nav .links{display:none}nav .lang{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#145a46 0,var(--em) 45%,var(--deep) 100%);color:#fff;overflow:hidden;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px);min-height:min(92vh,900px);display:flex;align-items:center}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff26;font-size:14px;color:var(--mint);margin-bottom:22px}
+.pill b{width:9px;height:9px;border-radius:50%;background:#4be38f;box-shadow:0 0 0 0 #4be38f;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #4be38f99}80%,100%{box-shadow:0 0 0 10px #4be38f00}}
+.hero h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.015em}
+.hero h1 span{display:block;color:var(--mint)}
+.typed{font:500 clamp(20px,2.2vw,26px)/1.3 "Space Grotesk",sans-serif;margin:22px 0 16px;min-height:1.3em}
+.typed em{font-style:normal;color:var(--co)}
+.typed i{display:inline-block;width:3px;height:1.05em;background:var(--co);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.bio{color:#cfe6db;max-width:54ch;margin:0 0 30px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid #ffffff40;color:#fff;transition:transform .2s,background .2s,border-color .2s;cursor:pointer;background:none}
+.btn:hover{transform:translateY(-2px);border-color:#fff;background:#ffffff10}
+.btn.main{background:var(--co);border-color:var(--co);color:#1b0a05}
+.btn.main:hover{background:var(--co2)}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.scrolldown{position:absolute;left:50%;bottom:18px;width:26px;height:42px;border:2px solid #ffffff55;border-radius:14px;transform:translateX(-50%)}
+.scrolldown::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--mint);animation:sd 1.8s infinite}
+@keyframes sd{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* viewfinder */
+.vf{position:relative;border-radius:24px;background:#04231acc;border:1px solid #2a7a60;box-shadow:0 40px 80px -30px #000a;overflow:hidden;transform:perspective(1100px) rotateY(-6deg) rotateX(3deg);transition:transform .4s}
+.vf:hover{transform:none}
+.vf .top{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#031b14;font-size:13px;color:#9fd3bd}
+.vf .top b{width:11px;height:11px;border-radius:50%;background:#ff6b4a}.vf .top b+b{background:#c9f2dd99}.vf .top b+b+b{background:#c9f2dd44}
+.vf .top span{margin-left:8px}
+.vf .top .fps{margin-left:auto;color:var(--co);font-variant-numeric:tabular-nums}
+.vf svg{display:block;width:100%;height:auto}
+.scan{animation:scan 4s linear infinite}
+@keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(340px)}}
+.det{opacity:0;animation:det 9s infinite}
+.det.d2{animation-delay:3s}.det.d3{animation-delay:6s}
+@keyframes det{0%,3%{opacity:0;transform:scale(1.08)}8%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+.det{transform-box:fill-box;transform-origin:center}
+.sway{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.vf .log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #1d4d3d}
+.vf .log div{padding:12px 16px;font-size:13px;color:#9fd3bd}
+.vf .log b{display:block;font:700 20px "Space Grotesk",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.vf{transform:none}.hero{min-height:0}.scrolldown{display:none}}
+
+/* marquee */
+.mq{background:var(--co);color:#1b0a05;overflow:hidden;padding:16px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:40px;animation:mq 40s linear infinite;padding-left:40px}
+.mq span{font:700 20px "Space Grotesk",sans-serif;display:inline-flex;align-items:center;gap:40px}
+.mq span::after{content:"";width:9px;height:9px;border-radius:50%;background:#1b0a05}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.fig b{display:block;font:700 clamp(40px,5vw,60px)/1 "Space Grotesk",sans-serif;color:var(--em2);font-variant-numeric:tabular-nums}
+:root:not([data-theme=light]) .fig b{color:light-dark(var(--em2),var(--mint))}
+.fig span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+.fig.hot{background:var(--em);border-color:var(--em);color:#fff}.fig.hot b{color:var(--co)!important}.fig.hot span{color:#cfe6db}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:15px;height:3px;width:0;background:var(--co);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.tl.in .fill{width:100%}
+.st{position:relative;padding:46px 22px 0 0}
+.st::before{content:"";position:absolute;top:5px;left:0;width:23px;height:23px;border-radius:50%;background:var(--bg);border:5px solid var(--em2);z-index:1}
+.st.now::before{border-color:var(--co);background:var(--co);animation:ping2 2s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 #ff6b4a88}80%,100%{box-shadow:0 0 0 14px #ff6b4a00}}
+.st small{display:block;color:var(--co);font-weight:600;font-size:14px;margin-bottom:6px}
+.st p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr)}.tl::before,.tl .fill{left:10px;right:auto;top:0;bottom:0;width:3px;height:auto}.tl .fill{height:0;transition:height 1.6s}.tl.in .fill{width:3px;height:100%}.st{padding:0 0 30px 46px}.st::before{top:2px}}
+
+/* research */
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r{position:relative;border-radius:20px;padding:26px;background:#ffffff0d;border:1px solid #ffffff22;overflow:hidden;transition:transform .3s,border-color .3s}
+.r::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),#ff6b4a26,transparent 60%);opacity:0;transition:opacity .3s}
+.r:hover{transform:translateY(-4px);border-color:#ff6b4a88}.r:hover::before{opacity:1}
+.r .k{font-size:13px;font-weight:600;color:var(--co);margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lock{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#ffffff14;color:#cfe6db}
+.lock svg{width:11px;height:11px;fill:currentColor}
+.r p{margin:10px 0 0;color:#cfe6db;font-size:15px;position:relative}
+.r h3{position:relative;font-size:21px}
+.r.wide{grid-column:span 2}
+@media(max-width:900px){.rs{grid-template-columns:minmax(0,1fr)}.r.wide{grid-column:auto}}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--co)}
+.filters button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.filters button sup{font-size:12px;margin-left:4px;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.pj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s;animation:pop .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.pj:hover{transform:translateY(-5px);border-color:var(--co);box-shadow:0 24px 40px -24px #0b3b2e66}
+.pj .tag{font-size:13px;font-weight:600;color:var(--co);display:flex;justify-content:space-between;gap:8px}
+.pj .tag .lock{background:var(--soft);color:var(--softink)}
+.pj p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tech{display:flex;flex-wrap:wrap;gap:6px}
+.tech span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--softink)}
+.pj .go{position:absolute;right:18px;bottom:18px;width:34px;height:34px;border-radius:50%;background:var(--co);color:#1b0a05;display:grid;place-items:center;transform:scale(0);transition:transform .25s}
+.pj:hover .go{transform:scale(1)}
+.pj .go svg{width:16px;height:16px;fill:currentColor}
+
+/* zindi */
+.zh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:28px}
+.zstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.zstats div{border-radius:16px;padding:18px;background:#ffffff0d;border:1px solid #ffffff22}
+.zstats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 "Space Grotesk",sans-serif;color:var(--co);font-variant-numeric:tabular-nums}
+.zstats span{font-size:14px;color:#cfe6db}
+@media(max-width:760px){.zstats{grid-template-columns:repeat(2,minmax(0,1fr))}.zh{grid-template-columns:minmax(0,1fr)}}
+.chart{position:relative;border-radius:20px;background:#031b14;border:1px solid #1d4d3d;padding:18px 12px 8px}
+.chart svg{display:block;width:100%;height:340px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0c1f19;border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px #0006;max-width:260px;opacity:0;transition:opacity .15s;z-index:2}
+.tip b{display:block;font-family:"Space Grotesk",sans-serif}
+.zf{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.zf button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff38;background:none;color:#fff;cursor:pointer;font-weight:500;font-size:15px}
+.zf button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--em)}
+.zl{display:grid;gap:8px}
+.zr{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,220px);gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:#ffffff0a;text-decoration:none;transition:background .2s}
+.zr:hover{background:#ffffff18}
+.zr .rk{font:700 22px "Space Grotesk",sans-serif;color:var(--co);font-variant-numeric:tabular-nums}
+.zr .rk small{display:block;font:500 12px Inter,sans-serif;color:#9fd3bd}
+.zr h3{font-size:16px}
+.zr .m{font-size:13px;color:#9fd3bd}
+.zr .m em{font-style:normal;color:#4be38f}
+.pb{height:10px;border-radius:5px;background:#ffffff14;overflow:hidden}
+.pb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--co),#ffb199);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.pbl{font-size:13px;color:#cfe6db;margin-top:4px;text-align:right}
+@media(max-width:640px){.zr{grid-template-columns:52px minmax(0,1fr)}.zr>div:last-child{grid-column:1/-1}}
+.more{margin-top:18px}
+
+/* hackathons */
+.hk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.h{border-radius:18px;padding:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .25s,border-color .25s}
+.h:hover{transform:translateY(-4px);border-color:var(--co)}
+.h b{font:700 15px "Space Grotesk",sans-serif;color:var(--co)}
+.h p{margin:0;color:var(--mute);font-size:15px}
+
+/* pro */
+.pro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.pr:hover{transform:translateY(-4px);border-color:var(--co)}
+.pr .ic{width:56px;height:56px;border-radius:16px;background:var(--em);display:grid;place-items:center}
+.pr .ic svg{width:28px;height:28px;stroke:var(--mint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pr p{margin:8px 0 12px;color:var(--mute);font-size:15px}
+.pr .k{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--co);flex-wrap:wrap}
+.pr .k .lock{background:var(--soft);color:var(--softink)}
+@media(max-width:860px){.pro{grid-template-columns:minmax(0,1fr)}}
+
+/* community + skills */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ws{display:grid;gap:12px}
+.w{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;transition:transform .25s,border-color .25s}
+.w:hover{transform:translateX(6px);border-color:var(--co)}
+.w i{flex:none;width:46px;height:46px;border-radius:13px;background:var(--mint);color:var(--em);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;font-style:normal}
+.w p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.sk{display:grid;gap:20px}
+.sk h3{font-size:15px;margin-bottom:10px;color:var(--mute);font-family:Inter,sans-serif;font-weight:600}
+.lv{display:grid;gap:10px}
+.lv div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;font-weight:500}
+.lv .pb{background:var(--soft)}
+.lv .pb i{background:linear-gradient(90deg,var(--em2),#2fa57a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;transition:transform .2s,background .2s,color .2s}
+.chips span:hover{transform:translateY(-3px) rotate(-2deg);background:var(--em);color:#fff}
+.int{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.int div{border-radius:18px;padding:22px 18px;background:var(--mint);color:var(--em);font:700 18px "Space Grotesk",sans-serif;transition:transform .25s,background .25s,color .25s}
+.int div:hover{transform:translateY(-4px) rotate(-1deg);background:var(--co);color:#1b0a05}
+.int div small{display:block;font:400 14px Inter,sans-serif;margin-top:6px;opacity:.85}
+
+/* contact */
+.ct{background:var(--co);color:#1b0a05;position:relative;overflow:hidden}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;position:relative}
+.ct h2{font-size:clamp(38px,6vw,72px)}
+.ct p{max-width:50ch;font-size:17px}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:0 22px;border-radius:16px;background:#1b0a05;color:#fff;text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
+.cl a span,.cl button span{color:#ffb7a5;font-weight:400;font-size:14px;overflow-wrap:anywhere}
+.cl a:hover,.cl button:hover{background:var(--em);transform:translateX(6px)}
+.cl .mail{background:#fff;color:#1b0a05}.cl .mail span{color:#7a2e1c}
+.ring{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:60px solid #ffffff22;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#a9cdbd;font-size:14px;padding:26px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.dark .note{color:#9fd3bd}
+
+.xp{display:grid;gap:0;position:relative;padding-left:34px}
+.xp::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--co),var(--em2) 60%,var(--line))}
+.job{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:-30px;top:28px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:4px solid var(--em2)}
+.job.now::before{border-color:var(--co);background:var(--co);animation:ping2 2s infinite}
+.job .when{font-size:14px;color:var(--mute);font-weight:500}
+.job .when b{display:block;font:700 19px "Space Grotesk",sans-serif;color:var(--ink);margin-bottom:2px}
+.job h3{font-size:21px}
+.job h3 span{color:var(--co)}
+.job ul{margin:14px 0 0;padding-left:0;list-style:none;color:var(--mute);font-size:15.5px;display:grid;gap:10px}
+.job li{position:relative;padding-left:22px;line-height:1.6}
+.job li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;border-radius:2px;background:var(--co)}
+.job li strong{color:var(--ink);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px}
+.kpi div{border-radius:14px;padding:14px 16px;background:var(--em);color:#fff;transition:transform .25s}
+.kpi div:hover{transform:translateY(-3px)}
+.kpi b{display:block;font:700 28px/1 "Space Grotesk",sans-serif;color:var(--co)}
+.kpi span{display:block;margin-top:6px;font-size:13px;color:#cfe6db;line-height:1.35}
+.job .stk{margin-top:14px}
+.cur{display:table;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--co);color:#1b0a05}
+.job{padding:30px 0}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+.patent{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center;padding:30px;border-radius:24px;background:linear-gradient(135deg,#ffffff14,#ffffff06);border:1.5px solid var(--co);text-decoration:none;margin-bottom:40px;transition:transform .3s,box-shadow .3s}
+.patent:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px #ff6b4a88}
+.seal svg{width:120px;height:120px;display:block;animation:spin 40s linear infinite}
+.patent .k{font-size:14px;font-weight:600;color:var(--co);margin-bottom:8px}
+.patent h3{font-size:clamp(22px,2.6vw,30px)}
+.patent p{color:#cfe6db;margin:12px 0 14px;max-width:80ch}
+.pm{display:flex;flex-wrap:wrap;gap:8px}
+.pm span{font-size:13px;padding:4px 12px;border-radius:999px;background:#ffffff18;color:#e3f6ec;font-weight:500}
+@media(max-width:640px){.patent{grid-template-columns:minmax(0,1fr)}.seal svg{width:80px;height:80px}}
+.sub{font-size:22px;margin:8px 0 16px}
+.pubs{display:grid;gap:10px;margin-bottom:40px}
+.pub{text-decoration:none;transition:border-color .2s,transform .2s;display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;padding:18px 20px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff22}
+.pub b{font:700 24px "Space Grotesk",sans-serif;color:var(--co)}
+.pub h4{margin:0;font:600 17px/1.35 "Space Grotesk",sans-serif}
+.pub p{margin:6px 0 0;font-size:14px;color:#9fd3bd}
+.pub p em{color:#e3f6ec;font-style:normal}
+.certs{display:grid;gap:10px}
+.cert{text-decoration:none;color:var(--ink);display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.cert:hover{transform:translateX(6px);border-color:var(--co)}
+.cert i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;font-style:normal;background:var(--em);color:var(--mint)}
+.cert.top i{background:var(--co);color:#1b0a05}
+.cert h4{margin:0;font:600 16px/1.3 "Space Grotesk",sans-serif}
+.cert p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.aw{display:grid;gap:10px}
+.a{padding:16px 18px;border-radius:16px;background:var(--em);color:#fff;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;transition:transform .25s}
+.a:hover{transform:translateY(-3px) rotate(-.5deg)}
+.a b{font:700 18px "Space Grotesk",sans-serif;color:var(--co)}
+.a h4{margin:0;font:600 16px/1.3 "Space Grotesk",sans-serif}
+.a p{margin:3px 0 0;font-size:14px;color:#cfe6db}
+@media(min-width:861px){.tl{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.w,.chips span{color:var(--ink)}.dark .lv .pb{background:#ffffff1c}.dark .lv .pb i{background:linear-gradient(90deg,var(--co),#ffb199)}
+
+.pub:hover{border-color:var(--co);transform:translateX(4px)}
+.mbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--co);color:#1b0a05;font-weight:700;font-size:15px;cursor:pointer;flex:none;transition:transform .2s}
+.mbtn:hover{transform:scale(1.04)}
+.bars{display:grid;gap:3px}.bars i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+nav .links+.mbtn{margin-left:8px}
+@media(max-width:980px){.mbtn{margin-left:auto}}
+@media(max-width:420px){.mbtn span:last-child{display:none}.mbtn{padding:0 14px}}
+.menu{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--deep) 96%,transparent);backdrop-filter:blur(12px);color:#fff;overflow-y:auto;animation:mfade .25s ease}
+.menu[hidden]{display:none}
+@keyframes mfade{from{opacity:0}}
+.mwrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 40px}
+.mhead{display:flex;justify-content:space-between;align-items:center;height:56px;font-weight:600;color:var(--mint)}
+.mclose{width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff40;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.mgrid a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff22;text-decoration:none;transition:background .2s,border-color .2s,transform .2s;animation:pop .4s both}
+.mgrid a:hover,.mgrid a:focus-visible{background:var(--co);border-color:var(--co);color:#1b0a05;transform:translateY(-3px)}
+.mgrid a b{font:700 24px "Space Grotesk",sans-serif}
+.mgrid a span{font-size:14px;opacity:.8}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:6px}
+.dots a{position:relative;display:block;width:28px;height:28px;display:grid;place-items:center;text-decoration:none}
+.dots a::before{content:"";width:9px;height:9px;border-radius:50%;background:#9bb7aa;border:2px solid var(--bg);transition:transform .2s,background .2s}
+.dots a.on::before{background:var(--co);transform:scale(1.5)}
+.dots a span{position:absolute;right:34px;white-space:nowrap;background:var(--em);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.dots a:hover span,.dots a:focus-visible span{opacity:1;transform:none}
+@media(max-width:1100px){.dots{display:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:30}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.det{opacity:1}}
+</style>
+</head>
+<body class="no-js">
+<div id="bar"></div>
+<div class="menu" id="menu" hidden><div class="mwrap">
+  <div class="mhead"><span data-t="m1">Aller à une section</span><button type="button" class="mclose" id="mclose" aria-label="Fermer">×</button></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<nav aria-label="Navigation"><div class="wrap">
+  <a class="brand" href="#top"><i>UN</i>Uriel N. Yefou</a>
+  <div class="links" id="links">
+    <a href="#experience" data-t="n0">Expérience</a><a href="#recherche" data-t="n2">Recherche</a><a href="#projets" data-t="n3">Projets</a><a href="#zindi">Zindi</a><a href="#distinctions" data-t="n4">Distinctions</a><a href="#communaute" data-t="n6">Communauté</a><a href="#contact" data-t="n7">Contact</a>
+  </div>
+  <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="m0">Sections</span></button>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" id="l-fr" aria-pressed="true">FR</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap band" style="padding-block:0">
+    <div>
+      <div class="pill"><b></b><span data-t="h0">Disponible pour collaborations et missions ML</span></div>
+      <h1>Uriel <span>Nguefack Yefou</span></h1>
+      <div class="typed" aria-live="polite"><span id="typed"></span><i></i></div>
+      <p class="bio" data-t="h1">Ingénieur IA/ML sénior et doctorant en IA et cybersécurité à l'Université Concordia, à Montréal. Plus de 7 ans à concevoir et déployer des LLM, des modèles de vision par ordinateur et de l'IA explicable, de la santé à la sécurité des réseaux, avec un brevet déposé avec Ericsson.</p>
+      <div class="btns">
+        <a class="btn main" href="#projets" data-t="h2">Voir mes projets</a>
+        <a class="btn" href="mailto:nguefackuriel@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H4v.6l8 5.6 8-5.6V7h-.6z"/></svg><span data-t="h3">M'écrire</span></a>
+        <a class="btn" href="https://github.com/nguefackuriel" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/uriel-nguefack-yefou" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="vf" id="vf">
+      <div class="top"><b></b><b></b><b></b><span data-t="v0">inference.py · détection en direct</span><span class="fps" id="fps">30 fps</span></div>
+      <svg viewBox="0 0 560 340" role="img" aria-label="Animation : un modèle détecte une maladie du manioc, un parasite du paludisme et une plaque d'immatriculation">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a3a"/><stop offset="1" stop-color="#062a20"/></linearGradient>
+          <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6a4"/><stop offset="1" stop-color="#2f9a66"/></linearGradient>
+          <linearGradient id="lf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc28c"/><stop offset="1" stop-color="#1f7a4f"/></linearGradient>
+          <radialGradient id="cell" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2c6"/><stop offset="1" stop-color="#f08a72"/></radialGradient>
+          <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b4a" stop-opacity="0"/><stop offset="1" stop-color="#ff6b4a" stop-opacity=".35"/></linearGradient>
+          <pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1d4d3d" stroke-width="1"/></pattern>
+        </defs>
+        <rect width="560" height="340" fill="url(#sky)"/>
+        <rect width="560" height="340" fill="url(#gr)" opacity=".6"/>
+        <ellipse cx="170" cy="318" rx="130" ry="12" fill="#03170f" opacity=".7"/>
+        <g class="sway">
+          <path d="M170 318 C172 250 174 200 170 170" stroke="#2f7a52" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M170 170 C140 120 130 70 148 40 C164 70 166 120 170 170Z" fill="url(#lf)"/>
+          <path d="M170 170 C110 150 70 110 52 80 C90 90 130 120 170 170Z" fill="url(#lf2)"/>
+          <path d="M170 170 C200 120 220 80 216 45 C192 72 180 118 170 170Z" fill="url(#lf2)"/>
+          <path d="M170 170 C225 150 265 130 290 102 C250 104 210 126 170 170Z" fill="url(#lf)"/>
+          <path d="M170 170 C120 180 82 190 58 172 C90 158 130 156 170 170Z" fill="url(#lf)"/>
+          <circle cx="228" cy="128" r="7" fill="#c9a33a"/><circle cx="244" cy="118" r="5" fill="#a8772a"/><circle cx="214" cy="134" r="4" fill="#c9a33a"/>
+        </g>
+        <g class="float">
+          <circle cx="430" cy="90" r="26" fill="url(#cell)"/><circle cx="468" cy="122" r="21" fill="url(#cell)"/><circle cx="424" cy="140" r="19" fill="url(#cell)"/><circle cx="490" cy="72" r="16" fill="url(#cell)"/>
+          <circle cx="466" cy="124" r="5" fill="#6b1f6a"/><circle cx="430" cy="90" r="10" fill="#f6b3a2" opacity=".7"/>
+        </g>
+        <g transform="translate(352 236)">
+          <rect width="150" height="58" rx="8" fill="#f2f6f4" stroke="#031b14" stroke-width="2"/>
+          <rect x="6" y="6" width="138" height="46" rx="5" fill="none" stroke="#9db5aa"/>
+          <text x="75" y="38" text-anchor="middle" fill="#0b3b2e" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="24">LT 2024 CM</text>
+        </g>
+        <g class="det d1">
+          <rect x="196" y="98" width="82" height="58" rx="6" fill="#ff6b4a14" stroke="#ff6b4a" stroke-width="3"/>
+          <rect x="196" y="72" width="190" height="24" rx="6" fill="#ff6b4a"/>
+          <text x="205" y="89" fill="#1b0a05" font-family="Inter,sans-serif" font-size="13" font-weight="600" id="lb1">mosaïque du manioc · 0,97</text>
+        </g>
+        <g class="det d2">
+          <rect x="446" y="102" width="44" height="44" rx="6" fill="#c9f2dd14" stroke="#c9f2dd" stroke-width="3"/>
+          <rect x="364" y="160" width="134" height="24" rx="6" fill="#c9f2dd"/>
+          <text x="373" y="177" fill="#0b3b2e" font-family="Inter,sans-serif" font-size="13" font-weight="600">P. falciparum · 0,91</text>
+        </g>
+        <g class="det d3">
+          <rect x="344" y="228" width="166" height="74" rx="8" fill="#ffffff10" stroke="#4be38f" stroke-width="3" stroke-dasharray="8 5"/>
+          <rect x="330" y="306" width="206" height="24" rx="6" fill="#4be38f"/>
+          <text x="339" y="323" fill="#06261d" font-family="Inter,sans-serif" font-size="13" font-weight="600">OCR : « LT 2024 CM » · 0,99</text>
+        </g>
+        <g class="scan"><rect x="0" y="-60" width="560" height="60" fill="url(#sc)"/><rect x="0" y="-2" width="560" height="2" fill="#ff6b4a"/></g>
+      </svg>
+      <div class="log"><div><b id="c1">0</b><span data-t="v1">objets détectés</span></div><div><b id="c2">0 ms</b><span data-t="v2">latence</span></div><div><b id="c3">0,00</b><span>mAP@50</span></div></div>
+    </div>
+  </div>
+  <a class="scrolldown" href="#chiffres" aria-label="Défiler"></a>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="chiffres" style="padding-bottom:0"><div class="wrap">
+  <div class="figs rv" id="figs"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2 class="rv" data-t="x0">Plus de 7 ans à mettre l'IA en production</h2>
+  <p class="lead rv" data-t="x1">Chaque ligne suit la même règle : ce que j'ai livré, comment on l'a mesuré, et comment je l'ai construit.</p>
+  <div class="xp" id="xp"></div>
+</div></section>
+
+<section class="band" id="parcours" style="padding-top:0"><div class="wrap">
+  <h2 class="rv" data-t="p0">De la physique appliquée à l'IA de confiance</h2>
+  <p class="lead rv" data-t="p1">Un parcours entre Douala et Montréal : des robots industriels aux mathématiques, puis à l'apprentissage profond et à la sécurité des systèmes d'IA.</p>
+  <div class="tl rv" id="tl"><span class="fill"></span></div>
+</div></section>
+
+<section class="band dark" id="recherche"><div class="wrap">
+  <h2 class="rv" data-t="r0">Recherche : rendre l'IA explicable et sûre</h2>
+  <p class="lead rv" data-t="r1">Mon doctorat croise apprentissage profond et cybersécurité des réseaux, en collaboration avec Ericsson. J'ai aussi publié en IA pour la santé et en apprentissage par renforcement pour l'IoT, et présenté mes travaux sur l'ECG au symposium CMDO à Mila.</p>
+  <a class="patent rv" href="https://patents.google.com/patent/WO2026224665A1/en">
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-dasharray="4 6"/><circle cx="60" cy="60" r="42" fill="#ff6b4a"/><path d="M60 34l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#1b0a05"/></svg></div>
+    <div><div class="k"><span data-t="r3">Brevet · demande PCT en instance · 2026</span></div>
+    <h3 data-t="r4">Validation d'alertes par propagation sémantique pour la chasse proactive aux menaces</h3>
+    <p data-t="r5">Un graphe de connaissances multiniveau classe chaque alerte de sécurité, puis l'enquête relie les alertes historiques par leurs relations sémantiques pour réduire le bruit dans les centres d'opérations de sécurité des réseaux 5G et 6G.</p>
+    <div class="pm"><span>WO2026224665A1</span><span>Ericsson</span><span>Concordia</span><span data-t="r6">Inventeur principal</span></div></div>
+  </a>
+  <h3 class="sub rv" data-t="r7">Publications</h3>
+  <div class="pubs" id="pubs"></div>
+  <h3 class="sub rv" data-t="r8">Autres travaux de recherche</h3>
+  <div class="rs" id="rs"></div>
+  <p class="note rv" data-t="r2">Travaux en cours : code non public pour l'instant.</p>
+</div></section>
+
+<section class="band" id="projets"><div class="wrap">
+  <h2 class="rv" data-t="j0">Des modèles pensés pour le terrain</h2>
+  <p class="lead rv" data-t="j1">Une sélection de mes projets open source : diagnostic médical, maladies des cultures, observation de la Terre, agents et grands modèles de langage, déploiement en applications web.</p>
+  <div class="filters rv" id="filters" role="group"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band dark" id="zindi"><div class="wrap">
+  <div class="zh">
+    <div><h2 class="rv" data-t="z0">Compétiteur régulier sur Zindi</h2>
+    <p class="lead rv" style="margin-bottom:0" data-t="z1">Depuis 2021, je me mesure aux meilleurs data scientists d'Afrique et du monde sur des problèmes réels : santé, agriculture, climat, langues africaines, finance.</p></div>
+    <a class="btn rv" href="https://zindi.africa/users/urielnguefack/competitions/portfolio" data-t="z2">Portfolio Zindi complet</a>
+  </div>
+  <div class="zstats rv" id="zstats"></div>
+  <div class="chart rv" id="chart"><svg id="zsvg" role="img" aria-label="Classements Zindi dans le temps"></svg><div class="tip" id="tip"></div></div>
+  <p class="note" data-t="z3">Chaque point est une compétition : plus il est haut, meilleur est le classement relatif. Survolez un point pour le détail.</p>
+  <div class="zf" id="zf" role="group"></div>
+  <div class="zl" id="zl"></div>
+  <button type="button" class="btn more" id="more"></button>
+</div></section>
+
+<section class="band" id="hackathons"><div class="wrap">
+  <h2 class="rv" data-t="k0">Hackathons et défis internationaux</h2>
+  <p class="lead rv" data-t="k1">En dehors de Zindi : défis de recherche, compétitions industrielles et hackathons en équipe, souvent avec mes camarades d'AIMS.</p>
+  <div class="hk" id="hk"></div>
+</div></section>
+
+<section class="band" id="pro" style="padding-top:0"><div class="wrap">
+  <h2 class="rv" data-t="e0">Projets pour entreprises et clients</h2>
+  <p class="lead rv" data-t="e1">Des produits que j'ai construits chez YULCOM et pour des clients, de l'architecture au déploiement. Le code est privé, mais je peux en présenter les détails sur demande.</p>
+  <div class="pro" id="prolist"></div>
+</div></section>
+
+<section class="band" id="distinctions"><div class="wrap">
+  <h2 class="rv" data-t="d0">Certifications et distinctions</h2>
+  <p class="lead rv" data-t="d1">Des bourses d'excellence à chaque étape, et des certifications pour garder une rigueur d'ingénieur.</p>
+  <div class="two">
+    <div><h3 class="sub rv" style="margin-top:0" data-t="d2">Certifications</h3><div class="certs" id="certs"></div></div>
+    <div><h3 class="sub rv" style="margin-top:0" data-t="d3">Bourses et prix</h3><div class="aw" id="aw"></div></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="communaute"><div class="wrap two">
+  <div>
+    <h2 class="rv" data-t="c0">Partager ce que j'apprends</h2>
+    <p class="lead rv" data-t="c1">Évaluation d'articles, rôle d'ambassadeur, ateliers et guides pour rendre le machine learning accessible à ma communauté.</p>
+    <div class="ws" id="ws"></div>
+  </div>
+  <div id="competences">
+    <h2 class="rv" data-t="s0">Compétences</h2>
+    <p class="lead rv" data-t="s1">Python et R au quotidien, de la recherche jusqu'à la production.</p>
+    <div class="sk rv" id="sk"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="rv" style="margin-bottom:28px" data-t="i0">Ce qui m'anime</h2>
+  <div class="int rv" id="int"></div>
+</div></section>
+
+<section class="band ct" id="contact"><span class="ring" aria-hidden="true"></span><div class="wrap">
+  <div>
+    <h2 data-t="t0">Travaillons ensemble</h2>
+    <p data-t="t1">Un projet de machine learning à concevoir ou à déployer, une collaboration de recherche, un atelier à animer ? Écrivez-moi, je réponds volontiers.</p>
+  </div>
+  <div class="cl">
+    <button type="button" class="mail" id="copy">nguefackuriel@gmail.com <span data-t="t2">Copier l'adresse</span></button>
+    <a href="https://www.linkedin.com/in/uriel-nguefack-yefou">LinkedIn <span>in/uriel-nguefack-yefou</span></a>
+    <a href="https://github.com/nguefackuriel">GitHub <span>@nguefackuriel</span></a>
+    <a href="https://zindi.africa/users/urielnguefack">Zindi <span>@urielnguefack</span></a>
+    <a href="https://x.com/UrielYefou">X <span>@UrielYefou</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Uriel Nguefack Yefou</span><span data-t="f0">Montréal, Canada · fait avec soin</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+document.body.classList.remove('no-js');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh=r=>'https://github.com/nguefackuriel/'+r;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arrow='<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+const lockI='<svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 1 0-8 0z"/></svg>';
+
+/* ---------- textes ---------- */
+const T={
+en:{m0:'Sections',m1:'Jump to a section',n0:'Experience',n4:'Awards',x0:'7+ years putting AI into production',x1:'Every line below follows the same rule: what I delivered, how it was measured, and how I built it.',r3:'Patent · PCT application pending · 2026',r4:'Alert validation with semantic propagation for proactive threat hunting',r5:'A multi-level knowledge graph classifies each security alert, then the investigation links historical alerts through their semantic relations to cut the noise in security operations centres for 5G and 6G networks.',r6:'First-named inventor',r7:'Publications',r8:'Other research work',d0:'Certifications and awards',d1:'Merit scholarships at every step, and certifications to keep an engineer\'s rigour.',d2:'Certifications',d3:'Scholarships and awards',n1:'Journey',n2:'Research',n3:'Projects',n5:'Industry',n6:'Community',n7:'Contact',
+h0:'Open to collaborations and ML projects',h1:'Senior AI/ML engineer and PhD student in AI and cybersecurity at Concordia University, Montreal. 7+ years designing and deploying LLMs, computer vision models and explainable AI, from healthcare to network security, with a patent filed with Ericsson.',h2:'See my projects',h3:'Email me',
+v0:'inference.py · live detection',v1:'objects detected',v2:'latency',
+p0:'From applied physics to trustworthy AI',p1:'A journey between Douala and Montreal: from industrial robots to mathematics, then to deep learning and the security of AI systems.',
+r0:'Research: making AI explainable and safe',r1:'My PhD sits where deep learning meets network security, in collaboration with Ericsson. I have also published on AI for health and reinforcement learning for IoT, and presented my ECG work at the CMDO symposium at Mila.',r2:'Ongoing work: code not public yet.',
+j0:'Models built for the real world',j1:'A selection of my open-source projects: medical diagnosis, crop diseases, Earth observation, agents and large language models, and deployment as web apps.',
+z0:'A regular competitor on Zindi',z1:'Since 2021, I have tested myself against top data scientists from Africa and around the world on real problems: health, agriculture, climate, African languages, finance.',z2:'Full Zindi portfolio',z3:'Each dot is a competition: the higher it sits, the better the relative rank. Hover a dot for details.',
+k0:'Hackathons and international challenges',k1:'Beyond Zindi: research challenges, industry competitions and team hackathons, often with my AIMS teammates.',
+e0:'Projects for companies and clients',e1:'Products I built at YULCOM and for clients, from architecture to deployment. The code is private, but I am happy to walk through it on request.',
+c0:'Sharing what I learn',c1:'Reviewing, ambassadorship, workshops and guides to make machine learning accessible to my community.',s0:'Skills',s1:'Python and R every day, from research to production.',i0:'What drives me',
+t0:"Let's work together",t1:'A machine learning project to design or deploy, a research collaboration, a workshop to run? Write to me, I am glad to answer.',t2:'Copy address',f0:'Montreal, Canada · made with care'}
+};
+const FR={};document.querySelectorAll('[data-t]').forEach(e=>FR[e.dataset.t]=e.textContent);
+T.fr=FR;
+let L='fr';
+try{L=localStorage.getItem('lang')||(navigator.language||'fr').slice(0,2)}catch(e){}
+if(L!=='en')L='fr';
+const t=(o)=>Array.isArray(o)?o[L=='en'?1:0]:o;
+
+const UI={
+fr:{roles:['Chercheur en IA et cybersécurité','Ingénieur en vision par ordinateur','Compétiteur Zindi depuis 2021','Formateur en machine learning','Bâtisseur d\'agents IA'],all:'Tous',open:'Voir le code',priv:'Privé',more:'Voir les {n} compétitions',less:'Réduire la liste',rank:'rang',of:'sur',top:'top',now:'en cours',copied:'Adresse copiée',figs:[['ans d\'expérience en IA'],['publications et 1 brevet'],['compétitions Zindi'],['certifications']],zs:['compétitions','dans le top 10 %','dans le top 25 %','meilleur rang'],zall:'Toutes',lb:'mosaïque du manioc · 0,97'},
+en:{roles:['AI and cybersecurity researcher','Computer vision engineer','Zindi competitor since 2021','Machine learning instructor','AI agent builder'],all:'All',open:'View code',priv:'Private',more:'Show all {n} competitions',less:'Show fewer',rank:'rank',of:'of',top:'top',now:'ongoing',copied:'Address copied',figs:[['years of AI experience'],['publications and 1 patent'],['Zindi competitions'],['certifications']],zs:['competitions','in the top 10%','in the top 25%','best rank'],zall:'All',lb:'cassava mosaic · 0.97'}
+};
+
+/* ---------- données ---------- */
+const steps=[
+ [['Licence','Bachelor'],['Physique appliquée','Applied physics'],['Université de Douala, Cameroun','University of Douala, Cameroon']],
+ [['Master d\'ingénieur · 2021','Master of Engineering · 2021'],['Robotique industrielle','Industrial robotics'],['ENSP Douala : systèmes intelligents et vision robotique','ENSP Douala: intelligent systems and robot vision']],
+ [['Master · 2022','Master · 2022'],['Science des données','Data science'],['AIMS Cameroun. Mémoire sur la prédiction de trajectoires dans l\'IoT, mention Distinction','AIMS Cameroon. Thesis on path prediction in IoT, with Distinction']],
+ [['M.Sc. · 2023','M.Sc. · 2023'],['Intelligence artificielle (AMMI)','Machine intelligence (AMMI)'],['AIMS Sénégal, financé par Meta et Google, mention Distinction. Stage de recherche à l\'Université de Montréal','AIMS Senegal, funded by Meta and Google, with Distinction. Research internship at Université de Montréal']],
+ [['Doctorat · 2024 à 2028','PhD · 2024 to 2028'],['Génie de l\'information et des systèmes','Information and systems engineering'],['Université Concordia, Montréal. Moyenne 3,9 sur 4,3','Concordia University, Montreal. GPA 3.9 of 4.3']]
+];
+
+const R=[
+ {k:['Santé · Institut de Cardiologie de Montréal','Health · Montreal Heart Institute'],t:['ECG et ascendance génétique','ECG and genetic ancestry'],d:['Vision par ordinateur et IA explicable sur des ECG (CNN, vision transformers), présentés en conférence au symposium CMDO à Mila.','Computer vision and explainable AI on ECGs (CNNs, vision transformers), presented as a keynote at the CMDO symposium at Mila.'],w:1},
+ {k:['Sécurité des firmwares','Firmware security'],t:'Firmweb',d:['Analyse automatisée de firmwares avec Ghidra : import, désassemblage et résumé des bibliothèques.','Automated firmware analysis with Ghidra: import, disassembly and library summaries.']},
+ {k:['Qualité de l\'air','Air quality'],t:'TKAN PM2.5',d:['Réseaux de Kolmogorov-Arnold temporels pour prévoir les PM2.5 à 1, 3, 9 et 12 jours dans huit pays africains, comparés aux LSTM et GRU.','Temporal Kolmogorov-Arnold Networks to forecast PM2.5 at 1, 3, 9 and 12 days in eight African countries, against LSTM and GRU.']},
+ {k:['LLM spécialisés · 2026','Domain LLMs · 2026'],t:'IEEE-CIS DSQA',d:['Questions-réponses expertes avec des LLM sur la fusion nucléaire (IFMIF-DONES) et la recherche en IA, à partir de PDF jamais vus.','Expert question answering with LLMs on nuclear fusion (IFMIF-DONES) and AI research, from unseen PDFs.']},
+ {k:['Suivi multi-objets','Multi-object tracking'],t:'SMOT4SB',d:['Détection et suivi de petits oiseaux en vidéo sur fonds difficiles, en préparation pour MVA 2027.','Detection and tracking of small birds in video against hard backgrounds, in preparation for MVA 2027.']}
+];
+const PUB=[
+ ['2024','Glioma Grading using Machine Learning techniques: Model optimization and web deployment','U. Nguefack Yefou, S. Fadlallah, K. Panford-Quainoo, P. D. Negho, D.-D. Fangnon','IEEE IRI 2024','https://doi.org/10.1109/iri62200.2024.00064'],
+ ['2023','Optimized Machine Learning Models for Hepatitis C Prediction: Leveraging Optuna for Hyperparameter Tuning and Streamlit for Model Deployment','U. Nguefack Yefou, P. O. Megne Choudja, B. Sow, A. Adejumo','PanAfriCon AI 2023, Springer CCIS','https://doi.org/10.1007/978-3-031-57624-9_5'],
+ ['2022','Reinforcement Learning-Based Dynamic Path Allocation in IoT Systems','A. Ndam Njoya, U. Nguefack Yefou, A. A. Abba Ari, et al.','PAAISS 2022, Springer LNICST','https://doi.org/10.1007/978-3-031-25271-6_2']
+];
+const XP=[
+ {w:['Depuis sept. 2024','Since Sep 2024'],t:['Ingénieur IA/ML sénior','Senior AI/ML Engineer'],o:'YULCOM Technologies, Montréal',now:1,
+  m:[['+30 %','+30%',['de précision dès la 1re itération','accuracy in the first iteration']],['−45 %','−45%',['de traitement manuel','manual processing time']],['+25 %','+25%',['de précision en imagerie médicale','accuracy on medical imaging']],['3','3',['solutions LLM en production','LLM solutions in production']]],
+  b:[
+   ['<strong>Livré 3 solutions NLP en production</strong>, avec <strong>+30 % de précision</strong> dès la première itération et <strong>45 % de temps de traitement manuel en moins</strong>, en concevant des pipelines d\'extraction d\'information et des chatbots sur GPT-4, Claude, Mistral et Llama, avec RAG (LangChain, FAISS, ChromaDB).',
+    '<strong>Shipped 3 NLP solutions to production</strong>, reaching <strong>+30% accuracy</strong> in the first iteration and <strong>45% less manual processing time</strong>, by building information extraction pipelines and chatbots on GPT-4, Claude, Mistral and Llama, with RAG (LangChain, FAISS, ChromaDB).'],
+   ['<strong>Augmenté de 25 % la précision des modèles d\'imagerie médicale</strong> de SANKOF.IA, en dirigeant une <strong>équipe de 3 développeurs</strong> sur des architectures CNN et vision transformers, pour un déploiement Edge AI et Cloud AI.',
+    '<strong>Raised medical imaging model accuracy by 25%</strong> on SANKOF.IA, by leading a <strong>team of 3 developers</strong> on CNN and vision transformer architectures, deployed on edge and cloud.'],
+   ['<strong>Industrialisé le cycle de vie des modèles</strong> (versionnement, surveillance de la dérive, réentraînement), en mettant en place des pipelines MLOps avec <strong>MLflow, Kubeflow et Docker</strong> et des workflows CI/CD.',
+    '<strong>Industrialised the model lifecycle</strong> (versioning, drift monitoring, retraining), by setting up MLOps pipelines with <strong>MLflow, Kubeflow and Docker</strong> and CI/CD workflows.'],
+   ['<strong>Automatisé la vérification des profils et la détection de fraude</strong> de la plateforme Entreprises en Francophonie de l\'<strong>OIF</strong>, en concevant une architecture NLP et RAG avec un moteur de recherche multicritère et des modèles sur données déséquilibrées (XGBoost, LightGBM, SMOTE).',
+    '<strong>Automated profile verification and fraud detection</strong> for the <strong>OIF</strong> Entreprises en Francophonie platform, by designing an NLP and RAG architecture with a multi-criteria search engine and imbalanced-data models (XGBoost, LightGBM, SMOTE).'],
+   ['<strong>Livré la transcription bilingue français et anglais en temps quasi réel</strong> pour le <strong>ministère du Numérique du Bénin</strong>, en prototypant les pipelines audio, la structuration des contenus et la génération automatique de comptes rendus.',
+    '<strong>Delivered near real-time French and English transcription</strong> for <strong>Benin\'s Ministry of Digital Affairs</strong>, by prototyping the audio pipelines, content structuring and automatic minutes generation.'],
+   ['<strong>Rendu les solutions maintenables à l\'échelle</strong> sur <strong>GCP, AWS et Azure</strong>, en définissant la stratégie technique de l\'équipe : revues de code, design d\'architecture et adoption de technologies cloud natives.',
+    '<strong>Made solutions scalable and maintainable</strong> on <strong>GCP, AWS and Azure</strong>, by setting the team\'s technical strategy: code reviews, architecture design and cloud-native adoption.']
+  ],st:['GPT-4','Claude','Mistral','Llama','LangChain','FAISS','ChromaDB','PyTorch','ViT','XGBoost','MLflow','Kubeflow','Docker','GCP','AWS','Azure','Flutter','Laravel']},
+ {w:['Sept. à déc. 2023','Sep to Dec 2023'],t:['Ingénieur de recherche en IA','AI Research Engineer'],o:['Institut de Cardiologie de Montréal','Montreal Heart Institute'],
+  m:[['ECG','ECG',['signal transformé en problème de vision','signal framed as a vision problem']],['XAI','XAI',['pour expliquer chaque prédiction','to explain each prediction']],['Mila','Mila',['conférencier au symposium CMDO','keynote at the CMDO symposium']]],
+  b:[
+   ['<strong>Prédit l\'ascendance génétique à partir de l\'ECG</strong>, avec une validation croisée et un étalonnage sur des jeux de données externes, en entraînant des <strong>CNN et vision transformers</strong> sur les tracés et en les expliquant par des méthodes d\'<strong>IA explicable</strong>.',
+    '<strong>Predicted genetic ancestry from ECGs</strong>, validated with cross-validation and benchmarking on external datasets, by training <strong>CNNs and vision transformers</strong> on the traces and explaining them with <strong>explainable AI</strong> methods.'],
+   ['<strong>Présenté les résultats en conférence au symposium CMDO à Mila</strong> devant des chercheurs et industriels, ce qui a ouvert des discussions de collaboration avec des groupes externes.',
+    '<strong>Presented the results as a keynote at the CMDO symposium at Mila</strong> to academic and industry leaders, which opened collaboration talks with external groups.'],
+   ['<strong>Aligné les équipes cliniques et IA</strong>, en rédigeant la documentation technique et des synthèses de recherche accessibles aux cliniciens. Stage financé par la <strong>bourse IVADO-AIMS</strong>.',
+    '<strong>Aligned clinical and AI teams</strong>, by writing technical documentation and research summaries clinicians could act on. Internship funded by the <strong>IVADO-AIMS scholarship</strong>.']
+  ],st:['PyTorch','CNN','ViT','XAI','Python']},
+ {w:['Nov. 2022 à 2023','Nov 2022 to 2023'],t:['Scientifique des données','Data Scientist'],o:'Kamer Engineering Solutions (KES Africa), Douala',
+  m:[['Vision','Vision',['reconnaissance, comptage, classification','recognition, counting, classification']]],
+  b:[
+   ['<strong>Automatisé l\'inventaire de l\'éclairage public au Cameroun</strong>, en concevant des algorithmes de vision qui <strong>reconnaissent, comptent et classent les lampadaires</strong> sur des images de terrain.',
+    '<strong>Automated the street lighting inventory in Cameroon</strong>, by designing vision algorithms that <strong>recognise, count and classify streetlights</strong> in field images.'],
+   ['<strong>Rendu les données d\'enquête exploitables</strong> par les ingénieurs, en construisant des tableaux de bord <strong>Power BI</strong> à partir des collectes <strong>KoboCollect</strong>.',
+    '<strong>Made survey data usable</strong> for engineers, by building <strong>Power BI</strong> dashboards from <strong>KoboCollect</strong> field surveys.']
+  ],st:['OpenCV','YOLO','Python','Power BI','KoboCollect']},
+ {w:['Oct. à déc. 2022','Oct to Dec 2022'],t:['Stagiaire en science des données','Data Science Intern'],o:'Dev AI Sarl, Douala',
+  m:[['Edge','Edge',['Raspberry Pi et Jetson Nano','Raspberry Pi and Jetson Nano']]],
+  b:[
+   ['<strong>Rendu la langue des signes compréhensible depuis un téléphone</strong> pour les personnes sourdes et muettes, en intégrant un modèle de reconnaissance des gestes dans une application <strong>React Native</strong> avec capture vidéo.',
+    '<strong>Made sign language understandable from a phone</strong> for deaf and mute people, by integrating a gesture recognition model into a <strong>React Native</strong> app with video capture.'],
+   ['<strong>Fait tourner des modèles de vision hors ligne</strong>, en les optimisant et les déployant sur <strong>Raspberry Pi et Jetson Nano</strong>.',
+    '<strong>Ran vision models offline</strong>, by optimising and deploying them on <strong>Raspberry Pi and Jetson Nano</strong>.']
+  ],st:['React Native','TensorFlow','Raspberry Pi','Jetson Nano']},
+ {w:['2020 à 2023','2020 to 2023'],t:['Développeur React Native et vision','React Native & vision developer'],o:['Indépendant sur Upwork','Freelance on Upwork'],
+  m:[['3','3',['années de missions','years of contracts']]],
+  b:[
+   ['<strong>Livré des applications mobiles de reconnaissance faciale, de détection d\'objets et de transcription de la parole</strong> pour des clients privés, en combinant <strong>react-native-vision-camera</strong>, <strong>Google ML Kit</strong> et la capture audio sur l\'appareil.',
+    '<strong>Delivered mobile apps for face recognition, object detection and speech transcription</strong> for private clients, by combining <strong>react-native-vision-camera</strong>, <strong>Google ML Kit</strong> and on-device audio capture.']
+  ],st:['React Native','ML Kit','vision-camera','Speech-to-text']},
+ {w:['Mars à mai 2022','Mar to May 2022'],t:['Contributeur','Contributor'],o:'Omdena, Alexandria Chapter',
+  b:[['<strong>Contribué à la détection des maladies pulmonaires</strong> dans une équipe internationale, en travaillant sur les modèles de vision du projet collaboratif.','<strong>Contributed to lung disease detection</strong> in an international team, by working on the collaborative project\'s vision models.']],st:['Vision','Python']},
+ {w:['2019 à 2022','2019 to 2022'],t:['Formateur en IA, responsable des stagiaires','AI trainer, intern supervisor'],o:'LABRED, Douala',
+  b:[['<strong>Formé et encadré des promotions de stagiaires</strong> en IA et science des données pendant 3 ans, en concevant les formations et en suivant leurs projets.','<strong>Trained and supervised cohorts of interns</strong> in AI and data science for 3 years, by designing courses and mentoring their projects.']],st:['Python','ML','Pédagogie']}
+];
+const CE=[
+ ['AWS','AWS Certified Cloud Practitioner','Amazon Web Services · 2026',1,'https://www.credly.com/badges/c3e59924-a3a2-4606-8c05-8052c15ee3a2/public_url'],
+ ['ISTQB','ISTQB Certified Tester, Foundation Level','ISTQB / iSQI · 2023',1],
+ ['DL','Improving Deep Neural Networks','DeepLearning.AI · 2021'],
+ ['DL','Neural Networks and Deep Learning','DeepLearning.AI · 2021'],
+ ['TF','Introduction to TensorFlow for AI, ML and Deep Learning','DeepLearning.AI · 2020'],
+ ['IBM','What is Data Science?','IBM · 2021'],
+ ['BI','Power BI : Zero to Hero','Udemy · 2021'],
+ ['OX',['Mentorat de recherche Mfano Africa','Mfano Africa research mentorship'],['Institut mathématique d\'Oxford · 2022','Oxford Mathematical Institute · 2022']]
+];
+const AW=[
+ ['2024',['Bourse internationale d\'excellence','International Tuition Award of Excellence'],['Université Concordia','Concordia University']],
+ ['2023',['Bourse IVADO-AIMS','IVADO-AIMS scholarship'],['Stage à l\'Institut de Cardiologie de Montréal','Internship at the Montreal Heart Institute']],
+ ['2023',['Master AMMI entièrement financé','Fully funded AMMI master\'s'],['Commandité par Meta et Google','Sponsored by Meta and Google']],
+ ['2022',['Bourse AIMS ESMT Industry Immersion','AIMS ESMT Industry Immersion scholarship'],['Cameroun','Cameroon']],
+ ['2022',['Bourse Mfano Africa-Oxford','Mfano Africa-Oxford scholarship'],['Avec l\'Institut mathématique d\'Oxford','With the Oxford Mathematical Institute']],
+ ['2021',['Master AIMS entièrement financé','Fully funded AIMS master\'s'],['AIMS Cameroun','AIMS Cameroon']],
+ ['★',['Golden Key International Honour Society','Golden Key International Honour Society'],['Membre','Member']]
+];
+
+const P=[
+ {r:'autoscope-opencv',t:'AutoScope',c:['Santé','Health'],d:['Lecture de lames de paludisme pilotée par un agent, avec OpenCV 5 sur AWS Graviton. OpenCV AI Competition 2026.','Agent-driven malaria slide reading with OpenCV 5 on AWS Graviton. OpenCV AI Competition 2026.'],k:['OpenCV','Agents','AWS']},
+ {r:'karibu',t:'Karibu',c:['Agents et LLM','Agents & LLMs'],d:['Un réceptionniste par SMS pour les micro-entreprises du tourisme. Hackathon Small AI for Development de la Banque mondiale 2026.','An SMS receptionist for tourism micro-enterprises. World Bank Small AI for Development Hackathon 2026.'],k:['LLM','SMS']},
+ {r:'The-2024-Pediatric-Sepsis-Challenge-Team-AIMS',t:'Pediatric Sepsis Challenge',c:['Santé','Health'],d:['Prédiction du sepsis pédiatrique, équipe AIMS, 2024.','Pediatric sepsis prediction, AIMS team, 2024.'],k:['ML clinique','Python']},
+ {r:'Cassava-Disease-Clasification-Challenge',t:['Maladies du manioc','Cassava diseases'],c:['Agriculture','Agriculture'],d:['Plusieurs modèles pour classer les maladies des feuilles de manioc.','Several models to classify cassava leaf diseases.'],k:['CNN','Vision']},
+ {r:'UNIDO-AfricaRice-Quality-Assessment-Challenge',t:['Qualité du riz','Rice quality'],c:['Agriculture','Agriculture'],d:['Évaluation de la qualité du riz par vision pour les agriculteurs ghanéens. 16e sur 202.','Vision-based rice quality assessment for Ghanaian farmers. 16th of 202.'],k:['Vision']},
+ {r:'Run-Llama3-70B-with-just-4GB-memory-GPU',t:['Llama 3 70B sur 4 Go','Llama 3 70B on 4 GB'],c:['Agents et LLM','Agents & LLMs'],d:['Faire tourner Llama 3 70B avec seulement 4 Go de mémoire GPU.','Running Llama 3 70B with only 4 GB of GPU memory.'],k:['Llama 3','Python']},
+ {r:'Dianelle-AI-CV-Enhancer',t:'Dianelle CV Enhancer',c:['Agents et LLM','Agents & LLMs'],d:['Optimise un CV selon une offre : correspondance sémantique avec FAISS, suggestions par LLM et explications avec SHAP.','Tailors a resume to a job: semantic matching with FAISS, LLM suggestions and SHAP explanations.'],k:['LangChain','FAISS']},
+ {r:'License-plate-recognition-with-YOLO-and-Ollama',t:['Plaques : YOLO et Ollama','Plates: YOLO and Ollama'],c:['Vision','Vision'],d:['Détection de plaques avec YOLO, lecture par un modèle local via Ollama.','Plate detection with YOLO, reading with a local model through Ollama.'],k:['YOLO','Ollama']},
+ {r:'Llama-OCR-Vision',t:'Llama OCR Vision',c:['Vision','Vision'],d:['Extraction de texte à partir d\'images avec un Llama multimodal.','Text extraction from images with a multimodal Llama.'],k:['OCR','Llama']},
+ {r:'Land-Cover-Classification-Kaggle-MVEO',t:['Occupation des sols','Land cover'],c:['Environnement','Environment'],d:['Classification de l\'occupation des sols par images satellites, Kaggle MVEO.','Land cover classification from satellite images, Kaggle MVEO.'],k:['Télédétection']},
+ {r:'Deploy-a-satellite-Image-classification-model-with-Flask-API-and-Streamlit',t:['Satellite en production','Satellite in production'],c:['Déploiement','Deployment'],d:['Un classifieur d\'images satellites servi par une API Flask et une interface Streamlit.','A satellite image classifier served by a Flask API and a Streamlit front end.'],k:['Flask','Streamlit']},
+ {r:'Glioma-Grading-using-ML-Optimization-and-web-deployment',t:['Grade des gliomes','Glioma grading'],c:['Santé','Health'],d:['Classement du grade des gliomes par ML optimisé, avec déploiement web.','Glioma grading with optimised ML and web deployment.'],k:['ML','Web']},
+ {r:'Hepatitis-C-stage-prediction',t:['Stade de l\'hépatite C','Hepatitis C staging'],c:['Santé','Health'],d:['Prédiction du stade de l\'hépatite C, avec un dépôt pour l\'article associé.','Hepatitis C stage prediction, with a repository for the related paper.'],k:['ML']},
+ {r:'PregnancyBot',t:'PregnancyBot',c:['Santé','Health'],d:['Un assistant conversationnel pour accompagner la grossesse.','A conversational assistant for pregnancy.'],k:['Chatbot']},
+ {r:'gender-app-codeml-2024',t:'Gender app · CodeML 2024',c:['Déploiement','Deployment'],d:['Une application Streamlit qui prend en compte les biais de genre.','A Streamlit app that accounts for gender bias.'],k:['Streamlit','IA responsable']},
+ {r:'Jessica-AI-Email-Calendar-Assistant',t:'Jessica',c:['Agents et LLM','Agents & LLMs'],d:['Assistante IA qui répond aux e-mails et gère l\'agenda en langage naturel, via n8n, Gmail et Telegram.','AI assistant that answers emails and manages the calendar in natural language, through n8n, Gmail and Telegram.'],k:['n8n','OpenAI']},
+ {r:'radar-vols-agent',t:['Radar vols','Flight radar'],c:['Agents et LLM','Agents & LLMs'],d:['Un agent qui surveille les vols au départ de Montréal.','An agent that watches flights out of Montreal.'],k:['Agents']},
+ {r:'radar-emplois-compta',t:['Radar emplois','Job radar'],c:['Agents et LLM','Agents & LLMs'],d:['Les offres d\'emploi en comptabilité au Québec, mises à jour chaque matin.','Accounting job offers in Quebec, refreshed every morning.'],k:['Automatisation']},
+ {r:'Self-supervised-visual-representation-learning_',t:['Apprentissage auto-supervisé','Self-supervised learning'],c:['Vision','Vision'],d:['SimCLR et deep clustering pour apprendre sans étiquettes.','SimCLR and deep clustering to learn without labels.'],k:['SimCLR','PyTorch']},
+ {r:'Kernels-methods-2023-AMMI-Challenge',t:['Noyaux pour l\'ADN','Kernels for DNA'],c:['Recherche','Research'],d:['Méthodes à noyaux codées de zéro pour classer des séquences d\'ADN.','Kernel methods from scratch to classify DNA sequences.'],k:['NumPy']},
+ {r:'AMMI-2023-Computer-Vision-Labs-part-2',t:'Detectron2',c:['Vision','Vision'],d:['Segmentation d\'images et estimation de points clés.','Image segmentation and keypoint estimation.'],k:['Detectron2']},
+ {r:'Passion-Fruits-disease-detection',t:['Fruit de la passion','Passion fruit'],c:['Agriculture','Agriculture'],d:['Détection de maladies dans une application mobile Android.','Disease detection in an Android mobile app.'],k:['Kotlin','Mobile']},
+ {r:'MLOps-Zoomcamp-2023',t:'MLOps Zoomcamp',c:['Déploiement','Deployment'],d:['Tous mes travaux de la formation MLOps Zoomcamp 2023.','All my MLOps Zoomcamp 2023 homework.'],k:['MLOps']}
+];
+
+/* Zindi: nom, slug, fin (AAAA-MM), rang, participants, domaine, en cours */
+const Z=[
+['LLM pour le droit OHADA','competition-sur-les-large-language-models-llms-pour-le-droit-ohada','2024-05',3,10,'nlp'],
+['Ambassador Skill Up Hackathon','ambassador-skill-up-hackathon','2023-05',4,15,'fin'],
+['Title Extraction in Lecture Slides (ITU)','title-extraction-in-lecture-slides-challenge','2023-06',6,26,'nlp'],
+['Kuyesera AI Disaster Damage','kuyesera-ai-disaster-damage-and-displacement-challenge','2025-01',7,110,'vis'],
+['RMB Nowcast June','rmb-monthly-mini-challenge-3-nowcast-june','2023-07',8,84,'fin'],
+['AI4D Tanzania Swahili ASR','ai4d-africas-anglophone-research-lab-tanzania-automatic-speech-recognition-challenge','2023-08',10,34,'nlp'],
+['Melio MLOps Machine Translation','melio-mlops-competition','2024-09',11,42,'nlp'],
+['UmojaHack 2023 Rubik\'s Cube RL','umojahack-africa-2023-advanced-challenge','2023-03',11,66,'oth'],
+['Cameroon Ultrasound Image Challenge','cameroon-advance-analytic-ultrasound-image-challenge','2021-06',11,32,'hea'],
+['Adaptation Atlas Storytelling, Track 1','adaptation-atlas-data-storytelling-challenge-track-1-water-security-agriculture-and-health','2025-11',12,30,'cli'],
+['Adaptation Atlas Storytelling, Track 2','adaptation-atlas-data-storytelling-challenge-track-2-crop-pests-and-diseases','2025-11',13,26,'agr'],
+['BENIN Fongbe Tonal ASR','frugal-tonal-asr-challenge-for-fongbe','2026-12',14,500,'nlp',1],
+['UNIDO AfricaRice Quality Assessment','unido-africarice-quality-assessment-challenge','2026-02',16,202,'agr'],
+['Ghana Crop Disease Detection','ghana-crop-disease-detection-challenge','2024-12',17,344,'agr'],
+['Multilingual Health QA, African languages','multilingual-health-question-answering-in-low-resource-african-languages-challenge','2026-06',20,583,'nlp'],
+['A Step Ahead of Drought','one-step-ahead-of-drought-forecasting-global-water-storage-challenge','2026-09',23,624,'cli'],
+['Rhea Soil Nutrient Prediction','rhea-soil-nutrient-prediction-challenge','2026-03',24,230,'agr'],
+['TechCabal Ewè Audio Translation','techcabal-ewe-audio-translation-challenge','2024-09',24,80,'nlp'],
+['Lelapa AI Buzuzu-Mavi','lelapa-ai-buzuzu-mavi-challenge','2025-04',28,118,'nlp'],
+['HOTOSM African Highway Segmentation','hotosm-african-highway-segmentation','2026-12',29,486,'vis',1],
+['Unveiling Cassava\'s Secrets','dli-ghana-2023','2023-09',32,103,'agr'],
+['Lacuna Malaria Detection','lacuna-malaria-detection-challenge','2024-11',34,368,'hea'],
+['CGIAR Root Volume Estimation','cgiar-root-volume-estimation-challenge','2025-03',35,257,'agr'],
+['RMB Nowcast August','rmb-monthly-mini-challenge-5-nowcast-august','2023-09',35,55,'fin'],
+['Amini Cocoa Contamination','amini-cocoa-contamination-challenge','2025-05',36,254,'agr'],
+['SUA Outsmarting Outbreaks','outsmarting-outbreaks-challenge','2025-01',37,390,'hea'],
+['RMB Nowcast May','rmb-monthly-mini-challenge-2-nowcast-may','2023-06',39,94,'fin'],
+['CGIAR Eyes on the Ground','cgiar-eyes-on-the-ground-challenge','2023-11',46,137,'agr'],
+['QoS Prediction','qos-prediction-challenge','2023-07',45,127,'oth'],
+['AMLD Machine Learning Hackathon','amld','2021-09',48,78,'nlp'],
+['Lacuna Masakhane Parts of Speech','lacuna-masakhane-parts-of-speech-classification-challenge','2023-09',48,100,'nlp'],
+['Malawi Public Health Systems LLM','malawi-public-health-systems-llm-challenge','2024-03',49,74,'nlp'],
+['UmojaHack 2023 Air Quality','umojahack-2023-beginner-practice-challenge','2023-03',50,110,'cli'],
+['RMB Nowcast July','rmb-monthly-mini-challenge-4-nowcast-july','2023-08',50,76,'fin'],
+['AI/ML for 5G Energy Consumption','aiml-for-5g-energy-consumption-modelling','2023-10',52,275,'oth'],
+['Network Traffic Scenario Prediction','network-traffic-scenario-prediction-challenge','2023-09',52,114,'oth'],
+['Côte d\'Ivoire Byte-Sized Agriculture','cote-divoire-byte-sized-agriculture-challenge','2025-06',53,163,'agr'],
+['Farm to Feed Basket Recommendation','farm-to-feed-shopping-basket-recommendation-challenge','2026-01',55,262,'oth'],
+['GeoAI Cropland Mapping','geo-ai-challenge-for-cropland-mapping-with-satellite-imagery','2023-10',64,74,'agr'],
+['AgriFieldNet India','agrifieldnet-india-challenge','2022-10',65,178,'agr'],
+['Dis-Chem Product Data Enrichment','dischem-product-data-entichment-challenge','2026-12',70,531,'nlp',1],
+['World Cup 2026 Goal Prediction','world-cup-2026-goal-prediction-challenge','2026-06',80,354,'oth'],
+['Zindi Weekendz Laduma Football','zindi-weekendz-laduma-analytics-football-league-winners-prediction-challenge','2022-06',82,113,'oth'],
+['Climate Risk and Health Prediction','climate-risk-health-prediction-challenge','2026-10',92,940,'hea'],
+['Gender-Based Violence Tweets','gender-based-violence-tweet-classification-challenge','2021-11',93,140,'nlp'],
+['African Trust & Safety LLM','the-african-trust-safety-llm-challenge','2026-04',95,294,'nlp'],
+['Makerere Fall Armyworm','makerere-fall-armyworm-crop-challenge','2022-07',96,154,'agr'],
+['GO DATA SCIENCE 4.0 Mental Health','go-data-science-40-mental-health-challenge','2025-02',100,194,'hea'],
+['RMB Nowcast April','rmb-monthly-mini-challenge-1-nowcast-april','2023-05',103,131,'fin'],
+['Digital Africa Plantation Counting','digital-africa-plantation-counting-challenge','2023-04',107,216,'agr'],
+['AI Telco Troubleshooting','the-ai-telco-troubleshooting-challenge','2026-02',114,251,'nlp'],
+['Kenya Clinical Reasoning','kenya-clinical-reasoning-challenge','2025-06',116,439,'hea'],
+['UmojaHack 2023 Cryptojacking','umojahack-africa-2023-intermediate-challenge','2023-03',123,327,'oth'],
+['Africa Biomass','africa-biomass-challenge','2023-05',132,275,'cli'],
+['Laduma Football League Winners','laduma-analytics-football-league-winners-prediction-challenge','2022-09',133,154,'oth'],
+['Microsoft Rice Disease Classification','microsoft-rice-disease-classification-challenge','2022-08',136,260,'agr'],
+['Inundata: Floods in South Africa','inundata-mapping-floods-in-south-africa','2025-02',145,314,'cli'],
+['agriBORA Commodity Price Forecasting','agribora-commodity-price-forecasting-challenge','2025-12',154,360,'fin'],
+['UmojaHack 2022 Insurance Claims','umojahack-africa-2022-intermediate-challenge','2022-03',157,258,'fin'],
+['EY Biodiversity','ey-biodiversity-challenge','2026-05',164,551,'cli'],
+['CGIAR Crop Damage Classification','cgiar-crop-damage-classification-challenge','2024-01',167,346,'agr'],
+['GeoAI Cropland Mapping, Dry Environments','geoai-challenge-for-cropland-mapping-in-dry-environments','2025-09',169,184,'agr'],
+['R.O.A.D. Barbados Historic Handwriting','road-barbados-historic-handwriting-challenge','2026-10',171,652,'vis'],
+['UmojaHack 2023 CO2 Prediction','umojahack-africa-2023-beginner-challenge','2023-03',178,440,'cli'],
+['TAHMO Solar Radiation','tahmo-incoming-solar-radiation-prediction-challenge','2026-05',181,729,'cli'],
+['Cryptocurrency Closing Price','cryptocurrency-closing-price-prediction','2021-09',199,353,'fin'],
+['Google WAXAL ASR','google-waxal-asr-challenge','2026-08',207,256,'nlp'],
+['SFC PAYGo Solar Credit Repayment','sfc-paygo-solar-credit-repayment-competition','2021-08',222,275,'fin'],
+['African Credit Scoring','african-credit-scoring-challenge','2025-01',232,1018,'fin'],
+['UmojaHack 2022 Faulty Air Quality Sensor','umojahack-africa-2022-beginner-challenge','2022-03',247,493,'cli'],
+['Amini Soil Prediction','amini-soil-prediction-challenge','2025-06',264,336,'agr'],
+['AirQo African Air Quality','airqo-african-air-quality-prediction-challenge','2024-06',307,512,'cli'],
+['data.org Financial Health Prediction','dataorg-financial-health-prediction-challenge','2026-03',624,892,'fin']
+].map(z=>({n:z[0],s:z[1],d:z[2],r:z[3],N:z[4],c:z[5],live:!!z[6],p:z[3]/z[4]}));
+const ZC={nlp:['Langage et parole','Language & speech'],vis:['Vision et satellite','Vision & satellite'],agr:['Agriculture','Agriculture'],hea:['Santé','Health'],cli:['Climat et environnement','Climate & environment'],fin:['Finance et économie','Finance & economics'],oth:['Autres','Other']};
+const ZCOL={nlp:'#ffb199',vis:'#8fd3ff',agr:'#4be38f',hea:'#ff6b4a',cli:'#c9f2dd',fin:'#ffd166',oth:'#b9c9c2'};
+
+const HK=[
+ ['2026','OpenCV AI Competition',['Lecture de lames de paludisme avec OpenCV 5 sur AWS Graviton.','Malaria slide reading with OpenCV 5 on AWS Graviton.'],'autoscope-opencv'],
+ ['2026',['Banque mondiale, Small AI for Development','World Bank, Small AI for Development'],['Karibu, réceptionniste SMS, équipe LeKontinent.','Karibu, an SMS receptionist, team LeKontinent.'],'karibu'],
+ ['2026','IEEE-CIS DSQA with LLMs',['Questions-réponses expertes à partir de documents.','Expert question answering from documents.'],''],
+ ['2025','PhysioNet Challenge',['George B. Moody PhysioNet Challenge 2025, équipe AIMS.','George B. Moody PhysioNet Challenge 2025, team AIMS.'],''],
+ ['2024',['IndabaX Cameroun, organisateur','IndabaX Cameroon, organiser'],['J\'ai organisé le hackathon IndabaX Cameroun 2024.','I organised the IndabaX Cameroon 2024 hackathon.'],''],
+ ['2024',['IndabaX Sénégal','IndabaX Senegal'],['Hackathon du 11 novembre au 1er décembre 2024.','Hackathon from November 11 to December 1, 2024.'],'IndabaX-Senegal-2024-Hackathon-code'],
+ ['2024','Pediatric Sepsis Challenge',['Prédiction du sepsis pédiatrique, équipe AIMS.','Pediatric sepsis prediction, team AIMS.'],'The-2024-Pediatric-Sepsis-Challenge-Team-AIMS'],
+ ['2024','CodeML · PolyAI',['Hackathon et application sur les biais de genre.','Hackathon and an app on gender bias.'],'CodeML-PolyAI-Hackathon'],
+ ['AIMS',['Hackathon Team Synapse','Team Synapse hackathon'],['Extraction de texte, tableaux et images de PDF, avec OCR.','Text, table and image extraction from PDFs, with OCR.'],''],
+ ['EY','EY Challenge',['Défi data science organisé par EY.','Data science challenge run by EY.'],''],
+ ['Kaggle','Land Cover · MVEO',['Classification de l\'occupation des sols.','Land cover classification.'],'Land-Cover-Classification-Kaggle-MVEO']
+];
+
+const icons={
+ doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ flow:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
+ hand:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4.5A2.5 2.5 0 0 0 9 4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'
+};
+const PR=[
+ {i:'brain',t:'SANKOF.IA',k:['Santé · YULCOM','Health · YULCOM'],d:['Système d\'aide au diagnostic médical : imagerie, données biométriques et dossiers patients, en Edge AI et Cloud AI. J\'ai dirigé l\'équipe vision (+25 % de précision) et l\'infrastructure MLOps.','Medical diagnosis support system: imaging, biometric data and patient records, on edge and cloud. I led the vision team (+25% accuracy) and the MLOps infrastructure.'],s:['Vision','MLflow','Kubeflow','Docker']},
+ {i:'chat',t:['Entreprises en Francophonie','Entreprises en Francophonie'],k:['OIF · 2024 à 2025','OIF · 2024 to 2025'],d:['Plateforme de l\'Organisation internationale de la Francophonie : chatbot IA, vérification automatique des profils, détection de fraude et moteur de recherche multicritère.','Platform for the International Organisation of La Francophonie: AI chatbot, automated profile verification, fraud detection and multi-criteria search.'],s:['RAG','LangChain','Chroma']},
+ {i:'mic',t:['Transcription de conférences','Conference transcription'],k:['Ministère du Numérique du Bénin · 2024','Benin Ministry of Digital Affairs · 2024'],d:['Transcription bilingue français et anglais en temps quasi réel, structuration des contenus et comptes rendus automatiques.','Near real-time French and English transcription, content structuring and automatic minutes.'],s:['ASR','Audio','LLM']},
+ {i:'doc',t:['Recherche documentaire GenAI','GenAI document search'],k:['RAG · 2024 à 2025','RAG · 2024 to 2025'],d:['Système RAG qui répond aux questions métier à partir des documents internes d\'une entreprise, servi dans une application Streamlit.','RAG system that answers domain questions from a company\'s internal documents, served in a Streamlit app.'],s:['GPT-4','FAISS','ChromaDB']},
+ {i:'doc',t:'ContractFlow Enterprise',k:['SaaS · gestion des contrats','SaaS · contract management'],d:['Gestion du cycle de vie des contrats : rédaction, approbations, signature électronique et analyse des risques par IA.','Contract lifecycle management: drafting, approvals, e-signature and AI risk analysis.'],s:['TypeScript','IA']},
+ {i:'flow',t:['Workflow de factures, SONABEL','Invoice workflow, SONABEL'],k:['Énergie · client','Energy · client'],d:['Socle d\'une plateforme de traitement des factures fournisseurs, prêt pour une équipe de développeurs.','Foundation of a supplier invoice processing platform, ready for a dev team.'],s:['Java 21','Spring Boot 3','Angular 18','PostgreSQL']},
+ {i:'hand',t:'Benefits Agent',k:['Agent IA · Canada','AI agent · Canada'],d:['Copilote local qui évalue l\'admissibilité aux prestations fédérales, prépare les documents et remplit les demandes avec l\'approbation de la personne.','Local copilot that checks eligibility for federal benefits, prepares documents and fills in applications with the person\'s approval.'],s:['Python','Agents']},
+ {i:'brain',t:'SocratIA',k:['EdTech · tutorat','EdTech · tutoring'],d:['Tutorat socratique qui relie chaque intervention du tuteur à une trace d\'apprentissage observable.','Socratic tutoring that ties each tutor move to an observable learning trace.'],s:['TypeScript','LLM']},
+ {i:'phone',t:'Bela',k:['Mobile et web · YULCOM','Mobile & web · YULCOM'],d:['Application pour étudiants qui regroupe bourses, offres d\'emploi et petites annonces.','Student app that brings together scholarships, job offers and classifieds.'],s:['Flutter','Laravel']},
+ {i:'chart',t:['Conformité, Team Synapse','Compliance, Team Synapse'],k:['Power BI · 2025','Power BI · 2025'],d:['Tableaux de bord sur plus de 73 000 déclarations de conformité dans plusieurs juridictions, en équipe de 4.','Dashboards on 73,000+ compliance statements across jurisdictions, in a team of 4.'],s:['Power BI','DAX','SQL']}
+];
+
+const W=[
+ ['RV',['Réviseur NeurIPS, AAAI, ACVSS','Reviewer for NeurIPS, AAAI, ACVSS'],['Black in AI 2024, WiML 2025, AI4Ed AAAI 2024 et 2025, ACVSS 2024 et 2025.','Black in AI 2024, WiML 2025, AI4Ed at AAAI 2024 and 2025, ACVSS 2024 and 2025.'],''],
+ ['ZA',['Ambassadeur Zindi','Zindi Ambassador'],['Ambassadeur de la communauté Zindi Africa pour le Cameroun.','Zindi Africa community ambassador for Cameroon.'],''],
+ ['PY',['Python pour économistes, EGSA','Python for economists, EGSA'],['Supports de l\'atelier donné à Concordia en 2026.','Materials of the workshop I taught at Concordia in 2026.'],'egsa-python-workshop'],
+ ['ZI',['Ateliers Zindi','Zindi workshops'],['Le 14 décembre 2024 et le 26 avril 2025.','On December 14, 2024 and April 26, 2025.'],'Zindi_Workshop_26_04_2025'],
+ ['DB',['Agents sur Databricks','Agents on Databricks'],['Atelier pratique pour construire des agents IA.','Hands-on workshop to build AI agents.'],'databricks-agents-workshop'],
+ ['AZ',['IA responsable avec Azure','Responsible AI with Azure'],['Déboguer un modèle et bâtir un tableau de bord d\'IA responsable.','Debug a model and build a responsible AI dashboard.'],'Azure-ResponsibleAI-Dashboard-Guide'],
+ ['PT',['Initiation à PyTorch','Intro to PyTorch'],['Classification du cancer du sein, pas à pas.','Breast cancer classification, step by step.'],'Initiation-to-pytorch-Breast-cancer-classification']
+];
+const LV=[['Python',96],['Machine learning',92],['LLM et agents',90],['Vision',88],['SQL',85],['MLOps',78],['R',55]];
+const CH=['PyTorch','TensorFlow','Keras','scikit-learn','XGBoost','LightGBM','SHAP','LIME','Optuna','OpenCV','YOLO','ViT','Detectron2','Hugging Face','LangChain','LangGraph','CrewAI','n8n','FAISS','ChromaDB','Ollama','MLflow','Kubeflow','Docker','AWS Bedrock','AWS (EC2, Lambda, S3)','Azure','GCP','Snowflake','Databricks','React Native','Flutter','Laravel','Streamlit','Flask','Power BI','Ghidra'];
+const INT=[[['Santé','Health'],['Diagnostic assisté par l\'IA','AI-assisted diagnosis']],[['Agriculture','Agriculture'],['Cultures, sols, qualité du riz','Crops, soils, rice quality']],[['Climat','Climate'],['Sécheresse, inondations, air','Drought, floods, air']],[['Cybersécurité','Cybersecurity'],['Alertes, provenance, firmwares','Alerts, provenance, firmware']],[['Langues africaines','African languages'],['Parole et traduction','Speech and translation']],[['Bilingue','Bilingual'],['Français et anglais courants','Fluent French and English']],[['Films, musique, sport','Films, music, sport'],['Quand je ne code pas','When I am not coding']]];
+
+
+const SEC=[['experience',['Expérience','Experience'],['7 postes, de Douala à Montréal','7 roles, from Douala to Montreal']],['parcours',['Parcours','Education'],['5 diplômes, de la physique à l\'IA','5 degrees, from physics to AI']],['recherche',['Recherche','Research'],['Brevet Ericsson, publications','Ericsson patent, publications']],['projets',['Projets open source','Open-source projects'],['Code public sur GitHub','Public code on GitHub']],['zindi',['Zindi','Zindi'],['Compétitions et classements','Competitions and rankings']],['hackathons',['Hackathons','Hackathons'],['Défis internationaux','International challenges']],['pro',['Entreprise','Industry'],['Produits pour clients','Products for clients']],['distinctions',['Certifications et bourses','Certifications & awards'],['AWS, ISTQB, bourses','AWS, ISTQB, scholarships']],['communaute',['Communauté','Community'],['Réviseur, ambassadeur, ateliers','Reviewer, ambassador, workshops']],['competences',['Compétences','Skills'],['Outils et technologies','Tools and technologies']],['contact',['Contact','Contact'],['Travaillons ensemble','Let\'s work together']]];
+function drawMenu(){
+ $('mgrid').innerHTML=SEC.map((x,i)=>`<a href="#${x[0]}" style="animation-delay:${i*30}ms"><b>${esc(t(x[1]))}</b><span>${esc(t(x[2]))}</span></a>`).join('');
+ $('dots').innerHTML=SEC.map(x=>`<a href="#${x[0]}" data-s="${x[0]}"><span>${esc(t(x[1]))}</span></a>`).join('');
+ $('mclose').setAttribute('aria-label',L=='en'?'Close':'Fermer');
+}
+function openMenu(o){const m=$('menu');m.hidden=!o;$('mbtn').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('mgrid').querySelector('a')?.focus();else $('mbtn').focus()}
+$('mbtn').addEventListener('click',()=>openMenu(true));
+$('mclose').addEventListener('click',()=>openMenu(false));
+$('mgrid').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();openMenu(false);document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('menu').hidden)openMenu(false)});
+
+/* ---------- rendu ---------- */
+let pc=null,zc='all',zall=false;
+function renderAll(){
+ const U=UI[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(v!=null)e.textContent=v});
+ $('l-fr').setAttribute('aria-pressed',L=='fr');$('l-en').setAttribute('aria-pressed',L=='en');
+ $('lb1').textContent=U.lb;
+ $('mq').innerHTML=[...Array(2)].map(()=>['Machine learning','Computer vision','LLM','Cybersecurity','AI agents','MLOps','Healthcare AI','AgriTech','Earth observation','Speech'].map(x=>`<span>${x}</span>`).join('')).join('');
+ const figs=[[7,U.figs[0][0],0,'+'],[3,U.figs[1][0]],[Z.length,U.figs[2][0],1],[CE.length,U.figs[3][0]]];
+ $('figs').innerHTML=figs.map(f=>`<div class="fig${f[2]?' hot':''}"><b data-n="${f[0]}" data-s="${f[3]||''}">${f[0]}${f[3]||''}</b><span>${esc(f[1])}</span></div>`).join('');
+ $('tl').innerHTML='<span class="fill"></span>'+steps.map((s,i)=>`<div class="st${i==4?' now':''}"><small>${esc(t(s[0]))}</small><h3>${esc(t(s[1]))}</h3><p>${esc(t(s[2]))}</p></div>`).join('');
+ $('rs').innerHTML=R.map(r=>`<div class="r rv${r.w?' wide':''}"><div class="k">${esc(t(r.k))}<span class="lock">${lockI}${U.priv}</span></div><h3>${esc(t(r.t))}</h3><p>${esc(t(r.d))}</p></div>`).join('');
+ drawProjects();
+ const top10=Z.filter(z=>z.p<=.1).length,top25=Z.filter(z=>z.p<=.25).length;
+ $('zstats').innerHTML=[[Z.length,U.zs[0]],[top10,U.zs[1]],[top25,U.zs[2]],['3e',U.zs[3]]].map((s,i)=>`<div><b${i<3?` data-n="${s[0]}"`:''}>${L=='en'&&i==3?'3rd':s[0]}</b><span>${esc(s[1])}</span></div>`).join('');
+ drawZF();drawZL();drawChart();
+ $('hk').innerHTML=HK.map(h=>{const tag=h[3]?'a':'div';return `<${tag} class="h rv"${h[3]?` href="${gh(h[3])}"`:''}><b>${esc(h[0])}</b><h3>${esc(t(h[1]))}</h3><p>${esc(t(h[2]))}</p>${h[3]?'':`<span class="lock" style="background:var(--soft);color:var(--softink);align-self:flex-start">${lockI}${U.priv}</span>`}</${tag}>`}).join('');
+ $('prolist').innerHTML=PR.map(p=>`<div class="pr rv"><div class="ic"><svg viewBox="0 0 24 24">${icons[p.i]}</svg></div><div><div class="k">${esc(t(p.k))}<span class="lock">${lockI}${U.priv}</span></div><h3>${esc(t(p.t))}</h3><p>${esc(t(p.d))}</p><div class="tech">${p.s.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div></div>`).join('');
+ $('ws').innerHTML=W.map(w=>{const g=w[3]?'a':'div';return `<${g} class="w rv"${w[3]?` href="${gh(w[3])}"`:''}><i>${w[0]}</i><div><h3>${esc(t(w[1]))}</h3><p>${esc(t(w[2]))}</p></div></${g}>`}).join('');
+ $('xp').innerHTML=XP.map(x=>`<div class="job rv${x.now?' now':''}"><div class="when"><b>${esc(t(x.w))}</b>${esc(t(x.o))}${x.now?`<em class="cur">${L=='en'?'Current role':'Poste actuel'}</em>`:''}</div><div><h3>${esc(t(x.t))}</h3>${x.m?`<div class="kpi">${x.m.map(m=>`<div><b>${esc(L=='en'?m[1]:m[0])}</b><span>${esc(t(m[2]))}</span></div>`).join('')}</div>`:''}<ul>${x.b.map(b=>`<li>${t(b)}</li>`).join('')}</ul><div class="tech stk">${x.st.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></div>`).join('');
+ $('pubs').innerHTML=PUB.map(p=>`<a class="pub rv" href="${p[4]}"><b>${p[0]}</b><div><h4>${esc(p[1])}</h4><p>${esc(p[2])} · <em>${esc(p[3])}</em></p></div></a>`).join('');
+ $('certs').innerHTML=CE.map(c=>{const g=c[4]?'a':'div';return `<${g} class="cert rv${c[3]?' top':''}"${c[4]?` href="${c[4]}"`:''}><i>${esc(c[0])}</i><div><h4>${esc(t(c[1]))}</h4><p>${esc(t(c[2]))}${c[4]?(L=='en'?' · verify the badge':' · vérifier le badge'):''}</p></div></${g}>`}).join('');
+ $('aw').innerHTML=AW.map(a=>`<div class="a rv"><b>${esc(a[0])}</b><div><h4>${esc(t(a[1]))}</h4><p>${esc(t(a[2]))}</p></div></div>`).join('');
+ $('sk').innerHTML=`<div class="lv">${LV.map(l=>`<div><span>${esc(L=='en'&&l[0]=='LLM et agents'?'LLMs & agents':l[0])}</span><div class="pb"><i data-w="${l[1]}"></i></div></div>`).join('')}</div><div><h3>${L=='en'?'Tools I use':'Outils que j\'utilise'}</h3><div class="chips">${CH.map(c=>`<span>${c}</span>`).join('')}</div></div>`;
+ $('int').innerHTML=INT.map(i=>`<div>${esc(t(i[0]))}<small>${esc(t(i[1]))}</small></div>`).join('');
+ $('copy').querySelector('span').textContent=T[L].t2;
+ drawMenu();
+ observe();
+}
+function drawProjects(){
+ const U=UI[L],cats=[...new Set(P.map(p=>t(p.c)))];
+ if(pc&&!cats.includes(pc))pc=null;
+ $('filters').innerHTML=[[null,U.all,P.length],...cats.map(c=>[c,c,P.filter(p=>t(p.c)==c).length])].map(c=>`<button type="button" data-c="${esc(c[0]??'')}" aria-pressed="${(c[0]??null)==pc}">${esc(c[1])}<sup>${c[2]}</sup></button>`).join('');
+ $('grid').innerHTML=P.filter(p=>!pc||t(p.c)==pc).map((p,i)=>`<a class="pj" style="animation-delay:${Math.min(i,12)*40}ms" href="${gh(p.r)}"><span class="tag">${esc(t(p.c))}</span><h3>${esc(t(p.t))}</h3><p>${esc(t(p.d))}</p><div class="tech">${p.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div><span class="go" aria-hidden="true">${arrow}</span></a>`).join('');
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pc=b.dataset.c||null;drawProjects()}});
+
+function drawZF(){
+ const U=UI[L];
+ $('zf').innerHTML=[['all',U.zall],...Object.keys(ZC).map(k=>[k,t(ZC[k])])].map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]==zc}"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:${ZCOL[c[0]]||'#fff'}"></span>${esc(c[1])}</button>`).join('');
+}
+function zlist(){return Z.filter(z=>zc=='all'||z.c==zc).sort((a,b)=>a.p-b.p)}
+function drawZL(){
+ const U=UI[L],all=zlist(),list=zall?all:all.slice(0,10);
+ $('zl').innerHTML=list.map(z=>{const pct=Math.max(1,Math.round(z.p*100));const y=z.d.slice(0,4);return `<a class="zr" href="https://zindi.africa/competitions/${z.s}"><div class="rk">${z.r}<small>${U.of} ${z.N}</small></div><div><h3>${esc(z.n)}</h3><div class="m">${esc(t(ZC[z.c]))} · ${y}${z.live?` · <em>${U.now}</em>`:''}</div></div><div><div class="pb"><i data-w="${100-z.p*100}"></i></div><div class="pbl">${U.top} ${pct} %</div></div></a>`}).join('');
+ $('more').textContent=zall?U.less:U.more.replace('{n}',all.length);
+ $('more').hidden=all.length<=10;
+ requestAnimationFrame(()=>$('zl').querySelectorAll('.pb i').forEach(i=>i.style.width=i.dataset.w+'%'));
+}
+$('zf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zc=b.dataset.c;zall=false;drawZF();drawZL();drawChart()}});
+$('more').addEventListener('click',()=>{zall=!zall;drawZL()});
+
+function drawChart(){
+ const svg=$('zsvg'),W2=svg.clientWidth||800,H=340,m={l:46,r:16,t:16,b:30};
+ const tm=s=>{const[a,b]=s.split('-');return +a+(+b-1)/12};
+ const x0=2021.3,x1=2027.1,X=v=>m.l+(tm(v)-x0)/(x1-x0)*(W2-m.l-m.r),Y=p=>m.t+p*(H-m.t-m.b);
+ let g='';
+ [0,.25,.5,.75,1].forEach(p=>{g+=`<line x1="${m.l}" x2="${W2-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="#1d4d3d"/><text x="${m.l-8}" y="${Y(p)+4}" text-anchor="end" fill="#9fd3bd" font-size="12">${p==0?'1er':Math.round(p*100)+'%'}</text>`});
+ g=g.replace('>1er<',L=='en'?'>1st<':'>1er<');
+ for(let y=2022;y<=2026;y++)g+=`<text x="${X(y+'-01')}" y="${H-8}" text-anchor="middle" fill="#9fd3bd" font-size="12">${y}</text>`;
+ g+=`<rect x="${m.l}" y="${Y(0)}" width="${W2-m.l-m.r}" height="${Y(.1)-Y(0)}" fill="#ff6b4a" opacity=".1"/><text x="${W2-m.r-6}" y="${Y(0)+14}" text-anchor="end" fill="#ff8a6e" font-size="12">top 10 %</text>`;
+ Z.forEach((z,i)=>{const on=zc=='all'||z.c==zc;const rr=4+Math.sqrt(z.N)/5;g+=`<circle data-i="${i}" cx="${X(z.d)}" cy="${Y(z.p)}" r="${rr.toFixed(1)}" fill="${ZCOL[z.c]}" fill-opacity="${on?.85:.08}" stroke="${on?'#031b14':'none'}" stroke-width="1.5" style="cursor:pointer;transition:fill-opacity .3s"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W2} ${H}`);svg.innerHTML=g;
+}
+const tip=$('tip');
+$('zsvg').addEventListener('pointermove',e=>{const c=e.target.closest('circle');if(!c){tip.style.opacity=0;return}
+ const z=Z[c.dataset.i],U=UI[L],box=$('chart').getBoundingClientRect();
+ tip.innerHTML=`<b>${esc(z.n)}</b>${U.rank} ${z.r} ${U.of} ${z.N} · ${U.top} ${Math.max(1,Math.round(z.p*100))} %<br>${esc(t(ZC[z.c]))} · ${z.d.slice(0,4)}`;
+ let lx=e.clientX-box.left+14;if(lx>box.width-270)lx=e.clientX-box.left-274;
+ tip.style.left=Math.max(4,lx)+'px';tip.style.top=(e.clientY-box.top-10)+'px';tip.style.opacity=1});
+$('zsvg').addEventListener('pointerleave',()=>tip.style.opacity=0);
+$('zsvg').addEventListener('click',e=>{const c=e.target.closest('circle');if(c)window.open('https://zindi.africa/competitions/'+Z[c.dataset.i].s,'_blank')});
+const zro=new ResizeObserver(()=>drawChart());zro.observe($('chart'));
+
+/* ---------- animations ---------- */
+function count(el){const n=+el.dataset.n;if(!n||RM){return}const st=performance.now(),d=1400;const f=now=>{const k=Math.min(1,(now-st)/d),e=1-(1-k)**3;el.textContent=Math.round(n*e)+(el.dataset.s||'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.classList.add('in');el.querySelectorAll('[data-n]').forEach(count);el.querySelectorAll('.pb i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(el)}}),{threshold:.12});
+function observe(){document.querySelectorAll('.rv:not(.in),#figs,#zstats,#sk,#tl').forEach(el=>io.observe(el))}
+
+$('vf').addEventListener('pointermove',e=>{});
+document.addEventListener('pointermove',e=>{const r=e.target.closest&&e.target.closest('.r');if(r){const b=r.getBoundingClientRect();r.style.setProperty('--x',(e.clientX-b.left)+'px');r.style.setProperty('--y',(e.clientY-b.top)+'px')}});
+
+/* typed roles */
+let ri=0,ci=0,del=false;
+function typeLoop(){const roles=UI[L].roles,w=roles[ri%roles.length];
+ if(RM){$('typed').textContent=w;return}
+ ci+=del?-1:1;$('typed').innerHTML=esc(w.slice(0,ci)).replace(/^(\S+)/,'<em>$1</em>');
+ let d=del?28:55;if(!del&&ci>=w.length){del=true;d=1800}else if(del&&ci<=0){del=false;ri++;d=300}
+ setTimeout(typeLoop,d)}
+typeLoop();
+
+/* viewfinder counters */
+let ob=0;setInterval(()=>{if(RM)return;ob+=1+Math.floor(Math.random()*3);$('c1').textContent=ob.toLocaleString(L);$('c2').textContent=(18+Math.floor(Math.random()*9))+' ms';$('c3').textContent=(0.9+Math.random()*0.06).toLocaleString(L,{minimumFractionDigits:2,maximumFractionDigits:2});$('fps').textContent=(28+Math.floor(Math.random()*4))+' fps'},900);
+
+/* neural net canvas */
+const cv=$('net'),cx=cv.getContext('2d');let pts=[],mouse={x:-999,y:-999},cw=0,chh=0;
+function size(){const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cw=r.width;chh=r.height;cv.width=cw*dp;cv.height=chh*dp;cx.setTransform(dp,0,0,dp,0,0);
+ const n=Math.round(Math.min(110,cw*chh/12000));pts=[...Array(n)].map(()=>({x:Math.random()*cw,y:Math.random()*chh,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*2.2,h:Math.random()<.12}))}
+const nro=new ResizeObserver(size);nro.observe(cv);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=-999});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+function frame(){
+ if(vis){cx.clearRect(0,0,cw,chh);
+ for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cw)p.vx*=-1;if(p.y<0||p.y>chh)p.vy*=-1;
+  const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<160){p.x+=dx*.012;p.y+=dy*.012}}
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=`rgba(127,214,164,${(1-d/120)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ for(const p of pts){const md=Math.hypot(mouse.x-p.x,mouse.y-p.y);cx.fillStyle=p.h||md<120?'#ff6b4a':'#7fd6a4';cx.globalAlpha=.85;cx.beginPath();cx.arc(p.x,p.y,p.r+(md<120?1.5:0),0,7);cx.fill()}
+ cx.globalAlpha=1;
+ if(mouse.x>0){for(const p of pts){const d=Math.hypot(mouse.x-p.x,mouse.y-p.y);if(d<160){cx.strokeStyle=`rgba(255,107,74,${(1-d/160)*.6})`;cx.beginPath();cx.moveTo(mouse.x,mouse.y);cx.lineTo(p.x,p.y);cx.stroke()}}}}
+ if(!RM)requestAnimationFrame(frame)}
+size();frame();
+
+/* scroll progress + active nav */
+const secs=SEC.map(x=>$(x[0]));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ let cur=null;secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<120)cur=s.id});
+ document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur));
+ document.querySelectorAll('#dots a').forEach(a=>a.classList.toggle('on',a.dataset.s==cur))},{passive:true});
+
+/* lang */
+function setL(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}ci=0;del=false;renderAll()}
+$('l-fr').addEventListener('click',()=>setL('fr'));$('l-en').addEventListener('click',()=>setL('en'));
+
+/* copy */
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nguefackuriel@gmail.com');toast(UI[L].copied)}catch(e){toast('nguefackuriel@gmail.com')}});
+
+renderAll();
+}
+</script>
+</body>
+</html>
