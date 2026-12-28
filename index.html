@@ -256,6 +256,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .job li{position:relative;padding-left:22px;line-height:1.6}
 .job li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;border-radius:2px;background:var(--co)}
 .job li strong{color:var(--ink);font-weight:600}
+.prd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.prd span{font-size:13px;font-weight:600;color:var(--mute);margin-right:4px}.prd b{font:600 14px "Space Grotesk",sans-serif;padding:6px 12px;border-radius:10px;border:1.5px solid var(--co);color:var(--ink)}
 .kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px}
 .kpi div{border-radius:14px;padding:14px 16px;background:var(--em);color:#fff;transition:transform .25s}
 .kpi div:hover{transform:translateY(-3px)}
@@ -585,7 +586,7 @@ const PUB=[
  ['2022','Reinforcement Learning-Based Dynamic Path Allocation in IoT Systems','A. Ndam Njoya, U. Nguefack Yefou, A. A. Abba Ari, et al.','PAAISS 2022, Springer LNICST','https://doi.org/10.1007/978-3-031-25271-6_2']
 ];
 const XP=[
- {w:['Depuis sept. 2024','Since Sep 2024'],t:['Ingénieur IA/ML sénior','Senior AI/ML Engineer'],o:'YULCOM Technologies, Montréal',now:1,
+ {w:['Depuis sept. 2024','Since Sep 2024'],t:['Ingénieur IA/ML sénior','Senior AI/ML Engineer'],o:'YULCOM Technologies, Montréal',now:1,pr:['SANKOF.IA','ContractFlow','Bela','Kojam',['Entreprises en Francophonie (OIF)','Entreprises en Francophonie (OIF)'],['Transcription, Bénin','Transcription, Benin']],
   m:[['+30 %','+30%',['de précision dès la 1re itération','accuracy in the first iteration']],['−45 %','−45%',['de traitement manuel','manual processing time']],['+25 %','+25%',['de précision en imagerie médicale','accuracy on medical imaging']],['3','3',['solutions LLM en production','LLM solutions in production']]],
   b:[
    ['<strong>Livré 3 solutions NLP en production</strong>, avec <strong>+30 % de précision</strong> dès la première itération et <strong>45 % de temps de traitement manuel en moins</strong>, en concevant des pipelines d\'extraction d\'information et des chatbots sur GPT-4, Claude, Mistral et Llama, avec RAG (LangChain, FAISS, ChromaDB).',
@@ -598,9 +599,13 @@ const XP=[
     '<strong>Automated profile verification and fraud detection</strong> for the <strong>OIF</strong> Entreprises en Francophonie platform, by designing an NLP and RAG architecture with a multi-criteria search engine and imbalanced-data models (XGBoost, LightGBM, SMOTE).'],
    ['<strong>Livré la transcription bilingue français et anglais en temps quasi réel</strong> pour le <strong>ministère du Numérique du Bénin</strong>, en prototypant les pipelines audio, la structuration des contenus et la génération automatique de comptes rendus.',
     '<strong>Delivered near real-time French and English transcription</strong> for <strong>Benin\'s Ministry of Digital Affairs</strong>, by prototyping the audio pipelines, content structuring and automatic minutes generation.'],
+   ['<strong>Conçu ContractFlow Enterprise</strong>, une plateforme SaaS de gestion du cycle de vie des contrats pour les moyennes et grandes entreprises, en développant en <strong>TypeScript</strong> la rédaction, les approbations collaboratives, la signature électronique et l\'<strong>analyse automatique des risques par IA</strong>.',
+    '<strong>Built ContractFlow Enterprise</strong>, a SaaS contract lifecycle management platform for mid-size and large companies, by developing in <strong>TypeScript</strong> the drafting, collaborative approvals, e-signature and <strong>AI-driven risk analysis</strong>.'],
+   ['<strong>Lancé Bela</strong>, l\'application qui réunit pour les étudiants bourses, offres d\'emploi et petites annonces (livres, électronique), en développant l\'application mobile en <strong>Flutter</strong> et la plateforme web en <strong>PHP Laravel</strong>.',
+    '<strong>Launched Bela</strong>, the app that brings students scholarships, job offers and classifieds (books, electronics), by building the mobile app in <strong>Flutter</strong> and the web platform in <strong>PHP Laravel</strong>.'],
    ['<strong>Rendu les solutions maintenables à l\'échelle</strong> sur <strong>GCP, AWS et Azure</strong>, en définissant la stratégie technique de l\'équipe : revues de code, design d\'architecture et adoption de technologies cloud natives.',
     '<strong>Made solutions scalable and maintainable</strong> on <strong>GCP, AWS and Azure</strong>, by setting the team\'s technical strategy: code reviews, architecture design and cloud-native adoption.']
-  ],st:['GPT-4','Claude','Mistral','Llama','LangChain','FAISS','ChromaDB','PyTorch','ViT','XGBoost','MLflow','Kubeflow','Docker','GCP','AWS','Azure','Flutter','Laravel']},
+  ],st:['GPT-4','Claude','Mistral','Llama','LangChain','FAISS','ChromaDB','PyTorch','ViT','XGBoost','MLflow','Kubeflow','Docker','GCP','AWS','Azure','TypeScript','Flutter','Laravel']},
  {w:['Sept. à déc. 2023','Sep to Dec 2023'],t:['Ingénieur de recherche en IA','AI Research Engineer'],o:['Institut de Cardiologie de Montréal','Montreal Heart Institute'],
   m:[['ECG','ECG',['signal transformé en problème de vision','signal framed as a vision problem']],['XAI','XAI',['pour expliquer chaque prédiction','to explain each prediction']],['Mila','Mila',['conférencier au symposium CMDO','keynote at the CMDO symposium']]],
   b:[
@@ -845,7 +850,7 @@ function renderAll(){
  $('hk').innerHTML=HK.map(h=>{const tag=h[3]?'a':'div';return `<${tag} class="h rv"${h[3]?` href="${gh(h[3])}"`:''}><b>${esc(h[0])}</b><h3>${esc(t(h[1]))}</h3><p>${esc(t(h[2]))}</p>${h[3]?'':`<span class="lock" style="background:var(--soft);color:var(--softink);align-self:flex-start">${lockI}${U.priv}</span>`}</${tag}>`}).join('');
  $('prolist').innerHTML=PR.map(p=>`<div class="pr rv"><div class="ic"><svg viewBox="0 0 24 24">${icons[p.i]}</svg></div><div><div class="k">${esc(t(p.k))}<span class="lock">${lockI}${U.priv}</span></div><h3>${esc(t(p.t))}</h3><p>${esc(t(p.d))}</p><div class="tech">${p.s.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div></div>`).join('');
  $('ws').innerHTML=W.map(w=>{const g=w[3]?'a':'div';return `<${g} class="w rv"${w[3]?` href="${gh(w[3])}"`:''}><i>${w[0]}</i><div><h3>${esc(t(w[1]))}</h3><p>${esc(t(w[2]))}</p></div></${g}>`}).join('');
- $('xp').innerHTML=XP.map(x=>`<div class="job rv${x.now?' now':''}"><div class="when"><b>${esc(t(x.w))}</b>${esc(t(x.o))}${x.now?`<em class="cur">${L=='en'?'Current role':'Poste actuel'}</em>`:''}</div><div><h3>${esc(t(x.t))}</h3>${x.m?`<div class="kpi">${x.m.map(m=>`<div><b>${esc(L=='en'?m[1]:m[0])}</b><span>${esc(t(m[2]))}</span></div>`).join('')}</div>`:''}<ul>${x.b.map(b=>`<li>${t(b)}</li>`).join('')}</ul><div class="tech stk">${x.st.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></div>`).join('');
+ $('xp').innerHTML=XP.map(x=>`<div class="job rv${x.now?' now':''}"><div class="when"><b>${esc(t(x.w))}</b>${esc(t(x.o))}${x.now?`<em class="cur">${L=='en'?'Current role':'Poste actuel'}</em>`:''}</div><div><h3>${esc(t(x.t))}</h3>${x.m?`<div class="kpi">${x.m.map(m=>`<div><b>${esc(L=='en'?m[1]:m[0])}</b><span>${esc(t(m[2]))}</span></div>`).join('')}</div>`:''}${x.pr?`<div class="prd"><span>${L=='en'?'Products shipped':'Produits livrés'}</span>${x.pr.map(q=>`<b>${esc(t(q))}</b>`).join('')}</div>`:''}<ul>${x.b.map(b=>`<li>${t(b)}</li>`).join('')}</ul><div class="tech stk">${x.st.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></div>`).join('');
  $('pubs').innerHTML=PUB.map(p=>`<a class="pub rv" href="${p[4]}"><b>${p[0]}</b><div><h4>${esc(p[1])}</h4><p>${esc(p[2])} · <em>${esc(p[3])}</em></p></div></a>`).join('');
  $('certs').innerHTML=CE.map(c=>{const g=c[4]?'a':'div';return `<${g} class="cert rv${c[3]?' top':''}"${c[4]?` href="${c[4]}"`:''}><i>${esc(c[0])}</i><div><h4>${esc(t(c[1]))}</h4><p>${esc(t(c[2]))}${c[4]?(L=='en'?' · verify the badge':' · vérifier le badge'):''}</p></div></${g}>`}).join('');
  $('aw').innerHTML=AW.map(a=>`<div class="a rv"><b>${esc(a[0])}</b><div><h4>${esc(t(a[1]))}</h4><p>${esc(t(a[2]))}</p></div></div>`).join('');
