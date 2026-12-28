@@ -255,7 +255,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .job ul{margin:14px 0 0;padding-left:0;list-style:none;color:var(--mute);font-size:15.5px;display:grid;gap:10px}
 .job li{position:relative;padding-left:22px;line-height:1.6}
 .job li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;border-radius:2px;background:var(--co)}
-.job li strong{color:var(--ink);font-weight:600}
+.job li strong{color:var(--ink);font-weight:600}.job li a{color:var(--co);font-weight:600}
 .prd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.prd span{font-size:13px;font-weight:600;color:var(--mute);margin-right:4px}.prd b{font:600 14px "Space Grotesk",sans-serif;padding:6px 12px;border-radius:10px;border:1.5px solid var(--co);color:var(--ink)}
 .kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px}
 .kpi div{border-radius:14px;padding:14px 16px;background:var(--em);color:#fff;transition:transform .25s}
@@ -586,7 +586,7 @@ const PUB=[
  ['2022','Reinforcement Learning-Based Dynamic Path Allocation in IoT Systems','A. Ndam Njoya, U. Nguefack Yefou, A. A. Abba Ari, et al.','PAAISS 2022, Springer LNICST','https://doi.org/10.1007/978-3-031-25271-6_2']
 ];
 const XP=[
- {w:['Depuis sept. 2024','Since Sep 2024'],t:['Ingénieur IA/ML sénior','Senior AI/ML Engineer'],o:'YULCOM Technologies, Montréal',now:1,pr:['SANKOF.IA','ContractFlow','Bela','Kojam',['Entreprises en Francophonie (OIF)','Entreprises en Francophonie (OIF)'],['Transcription, Bénin','Transcription, Benin']],
+ {w:['Depuis sept. 2024','Since Sep 2024'],t:['Ingénieur IA/ML sénior','Senior AI/ML Engineer'],o:'YULCOM Technologies, Montréal',now:1,pr:['SANKOF.IA','ContractFlow','Bela','KoJam',['Entreprises en Francophonie (OIF)','Entreprises en Francophonie (OIF)'],['Transcription, Bénin','Transcription, Benin']],
   m:[['+30 %','+30%',['de précision dès la 1re itération','accuracy in the first iteration']],['−45 %','−45%',['de traitement manuel','manual processing time']],['+25 %','+25%',['de précision en imagerie médicale','accuracy on medical imaging']],['3','3',['solutions LLM en production','LLM solutions in production']]],
   b:[
    ['<strong>Livré 3 solutions NLP en production</strong>, avec <strong>+30 % de précision</strong> dès la première itération et <strong>45 % de temps de traitement manuel en moins</strong>, en concevant des pipelines d\'extraction d\'information et des chatbots sur GPT-4, Claude, Mistral et Llama, avec RAG (LangChain, FAISS, ChromaDB).',
@@ -603,6 +603,8 @@ const XP=[
     '<strong>Built ContractFlow Enterprise</strong>, a SaaS contract lifecycle management platform for mid-size and large companies, by developing in <strong>TypeScript</strong> the drafting, collaborative approvals, e-signature and <strong>AI-driven risk analysis</strong>.'],
    ['<strong>Lancé Bela</strong>, l\'application qui réunit pour les étudiants bourses, offres d\'emploi et petites annonces (livres, électronique), en développant l\'application mobile en <strong>Flutter</strong> et la plateforme web en <strong>PHP Laravel</strong>.',
     '<strong>Launched Bela</strong>, the app that brings students scholarships, job offers and classifieds (books, electronics), by building the mobile app in <strong>Flutter</strong> and the web platform in <strong>PHP Laravel</strong>.'],
+   ['<strong>Mis en ligne KoJam</strong> (<a href="https://kojam.app">kojam.app</a>), la plateforme qui permet de réserver un professionnel vérifié à Ouagadougou, à domicile ou chez le pro (beauté, ménage, lavage-repassage, jardinage), en développant la recherche par catégorie et par zone géographique, la réservation et les demandes de services sur mesure.',
+    '<strong>Launched KoJam</strong> (<a href="https://kojam.app">kojam.app</a>), the platform to book a verified professional in Ouagadougou, at home or at the pro\'s place (beauty, cleaning, laundry, gardening), by building category and location-based search, booking and custom service requests.'],
    ['<strong>Rendu les solutions maintenables à l\'échelle</strong> sur <strong>GCP, AWS et Azure</strong>, en définissant la stratégie technique de l\'équipe : revues de code, design d\'architecture et adoption de technologies cloud natives.',
     '<strong>Made solutions scalable and maintainable</strong> on <strong>GCP, AWS and Azure</strong>, by setting the team\'s technical strategy: code reviews, architecture design and cloud-native adoption.']
   ],st:['GPT-4','Claude','Mistral','Llama','LangChain','FAISS','ChromaDB','PyTorch','ViT','XGBoost','MLflow','Kubeflow','Docker','GCP','AWS','Azure','TypeScript','Flutter','Laravel']},
